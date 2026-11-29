@@ -5,6 +5,13 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 作品一覧と PREV / NEXT の並び順（ここにない作品は末尾） */
+  const ORDER = ['mizumaru', 'shellarc', 'oxoria', 'aka', 'soukyu', 'asr', 'jekyll', 'mayatools',
+    'fumikiri', 'yoake', 'psychederhythm', 'nudec', 'programming', 'speed'];
+  const rank = w => (ORDER.indexOf(w.id) + 1) || ORDER.length + 1;
+  WORKS.sort((a, b) => rank(a) - rank(b));
+
   const byId = Object.fromEntries(WORKS.map(w => [w.id, w]));
 
   /* ---------- Splash ---------- */
@@ -34,7 +41,7 @@
   ['top', 'about', 'skills', 'works'].forEach(id => secObs.observe(document.getElementById(id)));
 
   /* ---------- Hero slideshow ---------- */
-  const PICKS = ['mizumaru', 'aka', 'soukyu', 'yoake', 'psychederhythm', 'fumikiri'].map(id => byId[id]);
+  const PICKS = ['mizumaru', 'shellarc', 'aka', 'soukyu', 'psychederhythm', 'fumikiri'].map(id => byId[id]);
   const slides = $('#slides'), ind = $('#indicators');
   slides.innerHTML = PICKS.map((w, i) => `<div class="slide${i ? '' : ' active'}"><img src="${A(w.hero)}" alt="" ${i ? 'loading="lazy"' : ''}></div>`).join('');
   ind.innerHTML = PICKS.map((w, i) => `<button type="button" role="tab" aria-label="${esc(w.cardTitle || w.title)}"${i ? '' : ' class="active"'}></button>`).join('');
@@ -45,6 +52,7 @@
     $('#heroLabel').textContent = `PICK UP ${String(i + 1).padStart(2, '0')} / ${String(PICKS.length).padStart(2, '0')}`;
     $('#heroTitle').textContent = w.cardTitle || w.title;
     $('#heroSub').textContent = '— ' + w.tagline;
+    $('#heroTools').innerHTML = icons(w.tools);
     $('#heroBtn').href = '#work-' + w.id;
   };
   const go = i => {

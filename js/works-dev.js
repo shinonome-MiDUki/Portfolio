@@ -153,7 +153,7 @@ ${row(`<p>本ツールの仕組みはかなり複雑ですので、ユーザ体�
 <div class="annot-cols"><span>A 動作記録・再生</span><span>B スクリプトエディタ</span><span>C 変数エディタ</span></div>
 <div class="annot">
   <img src="${A('maya-autoscriptingrecorder-01.webp')}" alt="AutoScriptingRecorder の画面と機能番号" loading="lazy">
-  ${box('①', 1, 2, 25, 16)}${box('②', 1, 22, 25, 30)}${box('③', 28, 1, 40, 52)}${box('④', 28, 55, 40, 43)}${box('⑤', 69, 1, 30, 11)}${box('⑥', 69, 14, 30, 56)}${box('⑦', 69, 72, 30, 26)}
+  ${box('1', 1, 2, 25, 16)}${box('2', 1, 22, 25, 30)}${box('3', 28, 1, 40, 52)}${box('4', 28, 55, 40, 43)}${box('5', 69, 1, 30, 11)}${box('6', 69, 14, 30, 56)}${box('7', 69, 72, 30, 26)}
 </div>
 
 <h3>A 動作記録・再生</h3>
@@ -350,7 +350,7 @@ ${panel('工夫点', `<p>プラグイン優先の設計のため、「プログ�
 /* ---------- ShellArc（Markdown） ---------- */
 WORKS.push({
   id: 'shellarc', title: 'ShellArc', tagline: 'セルアニメの制作パイプラインを支える',
-  tags: ['パイプライン', 'ツール開発'], cover: 'shellarc_dc.jpg', hero: 'shellarc_desktop.jpg', tools: [],
+  tags: ['パイプライン', 'ツール開発'], cover: 'shellarc_dc.jpg', hero: 'shellarc_desktop.jpg', tools: ['python', 'git', 'blender'],
   meta: [['担当箇所', '基盤コードの全部（PyCon JP 2026 を経て外部プルリクエストを受け付けはじめ、プルリクエストのレビューワーも担当しています）']],
   body: `
 ${links([['リポジトリ', 'https://github.com/QU-miteiken-shelltech/Shell_Arc/tree/shellarc_2026', 'ShellArc'], ['ドキュメント', 'https://github.com/QU-miteiken-shelltech/Shell_Arc/blob/main/README_jpn.md', 'ShellArc Docs'], ['Discord ボットコマンドリファレンス', 'https://qu-miteiken-shelltech.github.io/Shell_Arc/#errcode', 'ShellArc Discord']])}

@@ -20,7 +20,8 @@ ${panel('', `<h4>パイプラインTD</h4><ul>
 <li>全ての制作データの流れ、形式を策定・統一</li>
 <li>パイプライン管理エンジン ShellArc の開発・保守</li>
 <li>上映システム ShellJekyll の利用</li>
-<li>AIを使う開発の場合はAIの管理と責任元</li></ul>`)}
+<li>AIを使う開発の場合はAIの管理と責任元</li></ul>
+<div class="links">${workLink('shellarc', 'ShellArc の詳細')}</div>`)}
 ${panel('', `<h4>FXテクニカルアーティスト</h4><ul>
 <li>Houdiniを用いたプロシージャルモデリングと物理シミュレーション</li>
 <li>水表現のルックデヴの主導（本作の水表現専任アーティスト）</li></ul>`)}

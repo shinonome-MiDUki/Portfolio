@@ -68,7 +68,10 @@ body.locked{overflow:hidden}
 .hero-text{position:absolute;z-index:2;left:0;right:0;bottom:clamp(70px,12vh,120px)}
 .hero-label{font-family:var(--mono);font-size:12px;letter-spacing:.28em;color:var(--accent)}
 .hero-title{font-weight:900;color:var(--ink);font-size:clamp(34px,6.4vw,78px);line-height:1.1;letter-spacing:.06em;margin:.25em 0 .2em;text-wrap:balance}
-.hero-sub{color:var(--ink-2);font-size:clamp(14px,1.6vw,17px);margin:0 0 26px;letter-spacing:.14em}
+.hero-sub{color:var(--ink-2);font-size:clamp(14px,1.6vw,17px);margin:0 0 14px;letter-spacing:.14em}
+.hero-tools{margin:0 0 20px}
+.hero-tools .tool-icons{gap:6px}
+.hero-tools .tool-icons img{width:24px;height:24px;border-radius:5px}
 .hero-fade{transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .hero-fade.out{opacity:0;transform:translateY(8px)}
 .btn-ghost{display:inline-flex;align-items:center;gap:10px;padding:11px 24px;border-radius:999px;border:1px solid rgba(255,255,255,.55);color:var(--ink);font-size:14px;letter-spacing:.12em;background:transparent;cursor:pointer;transition:all .3s var(--ease)}
@@ -245,7 +248,7 @@ hr.sep{border:0;height:1px;background:linear-gradient(90deg,var(--line-hover),tr
 .annot{position:relative;margin:1.2em 0}
 .annot img{width:100%;border-radius:var(--r-img);border:1px solid var(--line)}
 .annot .box{position:absolute;border:1.5px solid var(--accent);border-radius:8px;background:rgba(124,156,255,.08);display:grid;place-items:center}
-.annot .box b{font-family:var(--mono);font-size:clamp(11px,1.6vw,15px);color:#0b0d12;background:var(--accent);border-radius:999px;min-width:1.8em;height:1.8em;display:grid;place-items:center;box-shadow:0 0 10px var(--accent-glow)}
+.annot .box b{font-family:var(--mono);font-size:clamp(14px,2.4vw,22px);font-weight:700;line-height:1;color:#0b0d12;background:var(--accent);border-radius:999px;min-width:1.8em;height:1.8em;display:grid;place-items:center;box-shadow:0 0 10px var(--accent-glow)}
 .annot-cols{display:grid;grid-template-columns:27% 41% 32%;font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.08em;margin-bottom:8px;text-align:center}
 .labels{display:flex;flex-wrap:wrap;gap:8px;margin:.4em 0 1.2em}
 .labels span{font-size:12px;border:1px solid var(--line-hover);border-radius:999px;padding:3px 12px;color:var(--ink-2)}
