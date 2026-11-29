@@ -341,6 +341,14 @@ details.more .row{grid-template-columns:revert}
 details.more.inline{display:block;margin:.5em 0 .6em}
 details.more.inline summary{font-size:14px;padding:8px 14px}
 li>details.more.inline+.ba{margin-top:.6em}
+
+/* 畳まれている間は薄く表示（「詳しく」だけは濃いまま。マウスを乗せる・キーボードで選ぶ・開くと通常の濃さ） */
+details.fold:not(.more),details.more .tz{transition:opacity .25s var(--ease)}
+details.fold:not(.more):not([open]),details.more:not([open]) .tz{opacity:.35}
+details.more{transition:border-color .25s var(--ease),background-color .25s var(--ease)}
+details.more:not([open]){border-color:var(--line);background:transparent}
+details.fold:not(.more):not([open]):is(:hover,:focus-within),details.more:not([open]):is(:hover,:focus-within) .tz{opacity:1}
+details.more:not([open]):is(:hover,:focus-within){border-color:var(--line-hover);background:var(--fold-bg)}
 .d-body .keys{margin-bottom:22px}
 .about{grid-template-columns:1fr;max-width:900px}
 .ipa{font-family:"Segoe UI","Lucida Grande","Noto Sans","DejaVu Sans","Arial Unicode MS",sans-serif}
