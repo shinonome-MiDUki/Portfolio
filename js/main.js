@@ -1,0 +1,246 @@
+/* =========================================================
+   画面の動作
+   ========================================================= */
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const byId = Object.fromEntries(WORKS.map(w => [w.id, w]));
+
+  /* ---------- Splash ---------- */
+  const splash = $('#splash');
+  const endSplash = () => { splash.classList.add('done'); document.body.classList.remove('locked'); };
+  if (reduce) endSplash();
+  else {
+    const dots = $('#splashDots');
+    dots.innerHTML = Array.from({ length: 18 }, (_, i) => {
+      const a = (i / 18) * Math.PI * 2, d = 70 + Math.random() * 90;
+      return `<i style="--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d}px;animation-delay:${Math.random() * .25}s"></i>`;
+    }).join('');
+    setTimeout(endSplash, 2300);
+  }
+
+  /* ---------- Header ---------- */
+  const header = $('#header');
+  const onScroll = () => header.classList.toggle('scrolled', scrollY > 30 || document.body.classList.contains('detail-mode'));
+  addEventListener('scroll', onScroll, { passive: true });
+
+  const navLinks = $$('[data-nav]');
+  const setActive = id => navLinks.forEach(a => a.classList.toggle('active', a.dataset.nav === id));
+  const secObs = new IntersectionObserver(es => {
+    if (document.body.classList.contains('detail-mode')) return;
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  ['top', 'about', 'skills', 'works'].forEach(id => secObs.observe(document.getElementById(id)));
+
+  /* ---------- Hero slideshow ---------- */
+  const PICKS = ['mizumaru', 'aka', 'soukyu', 'yoake', 'psychederhythm', 'fumikiri'].map(id => byId[id]);
+  const slides = $('#slides'), ind = $('#indicators');
+  slides.innerHTML = PICKS.map((w, i) => `<div class="slide${i ? '' : ' active'}"><img src="${A(w.hero)}" alt="" ${i ? 'loading="lazy"' : ''}></div>`).join('');
+  ind.innerHTML = PICKS.map((w, i) => `<button type="button" role="tab" aria-label="${esc(w.cardTitle || w.title)}"${i ? '' : ' class="active"'}></button>`).join('');
+  let cur = 0, timer;
+  const heroText = $('#heroText');
+  const paint = i => {
+    const w = PICKS[i];
+    $('#heroLabel').textContent = `PICK UP ${String(i + 1).padStart(2, '0')} / ${String(PICKS.length).padStart(2, '0')}`;
+    $('#heroTitle').textContent = w.cardTitle || w.title;
+    $('#heroSub').textContent = '— ' + w.tagline;
+    $('#heroBtn').href = '#work-' + w.id;
+  };
+  const go = i => {
+    if (i === cur) return;
+    $$('.slide', slides)[cur].classList.remove('active'); $$('button', ind)[cur].classList.remove('active');
+    cur = (i + PICKS.length) % PICKS.length;
+    const s = $$('.slide', slides)[cur];
+    s.classList.remove('active'); void s.offsetWidth; s.classList.add('active');
+    $$('button', ind)[cur].classList.add('active');
+    heroText.classList.add('out');
+    setTimeout(() => { paint(cur); heroText.classList.remove('out'); }, reduce ? 0 : 450);
+  };
+  const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go(cur + 1), 7000); };
+  ind.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; go($$('button', ind).indexOf(b)); auto(); });
+  paint(0); auto();
+
+  /* ---------- Skills ---------- */
+  const star = on => `<svg viewBox="0 0 24 24" class="${on ? 'on' : 'off'}" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>`;
+  $('#skillGroups').innerHTML = SKILLS.map(g => `
+    <div class="skill-group reveal">
+      <p class="sub-label">${g.group}</p>
+      <div class="skill-grid">${g.items.map(([k, lv, note]) => {
+        const [src, name] = ICONS[k];
+        return `<div class="skill-card"><img src="${A(src)}" alt="${name}" loading="lazy">
+          <div class="skill-name">${name || '&nbsp;'}</div>
+          <div class="stars" role="img" aria-label="${name} ${lv} / 5">${[1, 2, 3, 4, 5].map(n => star(n <= lv)).join('')}${note ? `<span class="note">${note}</span>` : ''}</div></div>`;
+      }).join('')}</div>
+    </div>`).join('');
+
+  /* ---------- Works list ---------- */
+  const TAGS = ['すべて', 'CG映像', 'CG背景', 'モデリング', 'パイプライン', 'ツール開発', 'ゲーム'];
+  const filters = $('#filters'), list = $('#workList');
+  filters.innerHTML = TAGS.map((t, i) => `<button type="button" data-tag="${t}"${i ? '' : ' class="active"'} aria-pressed="${!i}">${i ? '#' + t : t}</button>`).join('');
+  list.innerHTML = WORKS.map(w => `
+    <a class="work-card reveal" href="#work-${w.id}" data-tags="${w.tags.join(' ')}">
+      <div class="bg">${w.cover ? `<img src="${A(w.cover)}" alt="" loading="lazy">` : '<div class="gen"></div>'}</div>
+      <div class="txt">
+        <div class="tags">${w.tags.map(t => '#' + t).join(' ')}</div>
+        <h3>${w.cardTitle || w.title}</h3>
+        <p>${w.tagline}</p>
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>`).join('');
+  filters.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $$('button', filters).forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b); });
+    const t = b.dataset.tag;
+    $$('.work-card', list).forEach(c => { c.hidden = !(t === 'すべて' || c.dataset.tags.split(' ').includes(t)); });
+    try { sessionStorage.setItem('workTag', t); } catch (_) {}
+  });
+  try { const t = sessionStorage.getItem('workTag'); if (t && t !== 'すべて') $(`[data-tag="${t}"]`, filters)?.click(); } catch (_) {}
+
+  /* ---------- 要点表示への組み替え ----------
+     元のレイアウトはそのままに、h3 の下に要点を置き、
+     各文章ブロックをその場で「冒頭の一文＋詳しく」の折りたたみにする */
+  const MEDIA = 'figure, .grid, .ba, .flow, .annot, .annot-cols, .links, .labels, details.fold, .chain, .quote, .keep';
+  const SHORT = 70;
+  const len = nodes => nodes.reduce((n, x) => n + x.textContent.replace(/\s/g, '').length, 0);
+  const isTextBlock = el => !el.matches(MEDIA) && (el.tagName === 'P' || ((el.tagName === 'UL' || el.tagName === 'OL') && !el.querySelector(MEDIA)));
+  const teaser = nodes => {
+    const f = nodes[0];
+    if (f.tagName !== 'P') {
+      const st = [...f.querySelectorAll(':scope > li > strong')].map(x => x.textContent.trim());
+      if (st.length) return st.join(' ／ ');
+    }
+    let t = (f.tagName === 'P' ? f : (f.querySelector('li') || f)).textContent.trim().replace(/\s+/g, ' ');
+    const i = t.indexOf('。');
+    if (i > 0 && i < 60) return t.slice(0, i + 1);
+    return t.length > 46 ? t.slice(0, 46) + '…' : t;
+  };
+  const makeFold = (nodes, label) => {
+    const d = document.createElement('details'); d.className = 'fold more';
+    d.innerHTML = `<summary><span class="tz">${esc(label)}</span><span class="rd">詳しく</span></summary><div class="fold-body"></div>`;
+    nodes[0].before(d);
+    nodes.forEach(n => d.lastElementChild.appendChild(n));
+  };
+  function foldLi(li) {
+    const lead = li.firstElementChild && li.firstElementChild.tagName === 'STRONG' ? li.firstElementChild : null;
+    const rest = [...li.childNodes].filter(n => n !== lead && !(n.nodeType === 1 && n.matches(MEDIA)));
+    const wrap = document.createElement('span');
+    rest.forEach(n => wrap.appendChild(n));
+    const t = wrap.textContent.replace(/^[\s\-–—]+/, '').trim();
+    if (t.replace(/\s/g, '').length <= SHORT) { lead ? lead.after(...wrap.childNodes) : li.prepend(...wrap.childNodes); return; }
+    const d = document.createElement('details'); d.className = 'fold more inline';
+    d.innerHTML = `<summary><span class="tz">${esc(t.length > 40 ? t.slice(0, 40) + '…' : t)}</span><span class="rd">詳しく</span></summary><div class="fold-body"></div>`;
+    d.lastElementChild.append(...wrap.childNodes);
+    lead ? lead.after(d) : li.prepend(d);
+  }
+  function processContainer(c) {
+    let group = [];
+    const flush = () => { if (group.length && len(group) > SHORT) makeFold(group, teaser(group)); group = []; };
+    for (const el of [...c.children]) {
+      if (isTextBlock(el)) { group.push(el); continue; }
+      flush();
+      if (el.matches(MEDIA)) continue;
+      if (el.tagName === 'UL' || el.tagName === 'OL') { el.querySelectorAll(':scope > li').forEach(foldLi); continue; }
+      if (el.children.length) processContainer(el);
+    }
+    flush();
+  }
+  function compact(html, keys) {
+    const tpl = document.createElement('template'); tpl.innerHTML = html;
+    const root = document.createElement('div'); root.append(tpl.content);
+    processContainer(root);
+    const keyList = k => `<ul class="keys">${k.map(x => `<li>${x}</li>`).join('')}</ul>`;
+    root.querySelectorAll(':scope > h3').forEach(h => { const k = keys[h.textContent.trim()]; if (k) h.insertAdjacentHTML('afterend', keyList(k)); });
+    if (keys.intro) root.insertAdjacentHTML('afterbegin', keyList(keys.intro));
+    return root.innerHTML;
+  }
+
+  /* ---------- Detail page ---------- */
+  const detail = $('#detail');
+  const renderDetail = w => {
+    const i = WORKS.indexOf(w), prev = WORKS[(i - 1 + WORKS.length) % WORKS.length], next = WORKS[(i + 1) % WORKS.length];
+    detail.innerHTML = `
+      <div class="d-hero">${w.hero ? `<img src="${A(w.hero)}" alt="">` : '<div class="gen"></div>'}
+        <div class="wrap">
+          <a class="d-back" href="#works">← WORKS</a>
+          <h1 class="d-title">${w.title}</h1>
+          <p class="d-tagline">— ${w.tagline}</p>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="d-meta-bar">
+          <div class="pills">${w.tags.map(t => `<span class="pill">#${t}</span>`).join('')}</div>
+          ${w.tools.length ? icons(w.tools) : ''}
+        </div>
+        ${w.meta.length ? `<dl class="meta-list">${w.meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
+        <div class="d-body">${w.compact === false ? w.body : compact(w.body, KEYS[w.id] || {})}</div>
+        <div class="d-next">
+          <a class="link-pill" href="#work-${prev.id}"><b>PREV</b>${prev.cardTitle || prev.title}</a>
+          <a class="link-pill" href="#work-${next.id}"><b>NEXT</b>${next.cardTitle || next.title}</a>
+        </div>
+      </div>`;
+    document.title = `${w.cardTitle || w.title}｜MiDUki Portfolio`;
+  };
+
+  /* ---------- Router（#work-xxx で詳細ページ） ---------- */
+  const route = () => {
+    const h = location.hash.slice(1);
+    if (h.startsWith('work-') && byId[h.slice(5)]) {
+      renderDetail(byId[h.slice(5)]);
+      document.body.classList.add('detail-mode');
+      setActive('works');
+      scrollTo({ top: 0, behavior: 'instant' });
+      observeReveal();
+    } else {
+      const wasDetail = document.body.classList.contains('detail-mode');
+      document.body.classList.remove('detail-mode');
+      document.title = 'MiDUki Portfolio｜ヨウ ブライアン';
+      if (wasDetail || h) {
+        const el = document.getElementById(h || 'top');
+        requestAnimationFrame(() => el ? el.scrollIntoView({ behavior: wasDetail || reduce ? 'instant' : 'smooth' }) : scrollTo(0, 0));
+      }
+    }
+    onScroll();
+  };
+  addEventListener('hashchange', route);
+
+  /* ---------- Reveal on scroll ---------- */
+  const revObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  function observeReveal() { $$('.reveal:not(.in)').forEach(el => revObs.observe(el)); }
+  observeReveal();
+
+  /* ---------- Lightbox ---------- */
+  const lb = $('#lightbox'), lbImg = $('#lbImg'), lbCap = $('#lbCap');
+  document.addEventListener('click', e => {
+    const img = e.target.closest('img[data-zoom]');
+    if (!img) return;
+    lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt;
+    lbCap.innerHTML = img.dataset.cap || '';
+    lb.classList.add('open'); document.body.classList.add('locked');
+  });
+  const closeLb = () => { lb.classList.remove('open'); document.body.classList.remove('locked'); };
+  lb.addEventListener('click', closeLb);
+
+  /* ---------- Contact modal ---------- */
+  const modal = $('#contactModal');
+  const openModal = () => { modal.classList.add('open'); document.body.classList.add('locked'); $('.modal-x', modal).focus(); };
+  const closeModal = () => { modal.classList.remove('open'); document.body.classList.remove('locked'); $('#contactBtn').focus(); };
+  $('#contactBtn').addEventListener('click', openModal);
+  modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('[data-close]')) closeModal(); });
+  addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (lb.classList.contains('open')) closeLb();
+    if (modal.classList.contains('open')) closeModal();
+  });
+
+  /* ---------- Copy buttons ---------- */
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.copy-btn'); if (!b) return;
+    const txt = b.dataset.copy || b.closest('.code').querySelector('pre').innerText;
+    try { await navigator.clipboard.writeText(txt); b.textContent = 'Copied'; }
+    catch (_) { b.textContent = '選択してコピー'; }
+    setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+  });
+
+  route();
+}

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiDUki Portfolio｜ヨウ ブライアン</title>
+<meta name="description" content="ヨウ ブライアン（MiDUki）のポートフォリオ。CG制作・パイプライン・ツール開発。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+<!-- Splash -->
+<div id="splash" aria-hidden="true">
+  <div class="splash-inner">
+    <div class="splash-dots" id="splashDots"></div>
+    <div class="splash-name">MiDUki</div>
+    <div class="splash-realname">Yeung Brian</div>
+    <div class="splash-bar"><span></span></div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="site-header" id="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" data-home>MiDUki<span class="brand-ipa ipa">[ˈmʲid͡zɨk̥ʲi]</span><small>PORTFOLIO</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="#top" data-nav="top">HOME</a>
+      <a href="#about" data-nav="about">ABOUT</a>
+      <a href="#skills" data-nav="skills">SKILLS</a>
+      <a href="#works" data-nav="works">WORKS</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ===== Home ===== -->
+  <div id="home">
+    <section class="hero" id="top" aria-label="作品スライドショー">
+      <div id="slides"></div>
+      <div class="hero-text">
+        <div class="wrap hero-fade" id="heroText">
+          <div class="hero-label mono" id="heroLabel"></div>
+          <h1 class="hero-title" id="heroTitle"></h1>
+          <p class="hero-sub" id="heroSub"></p>
+          <a class="btn-ghost" id="heroBtn" href="#works">作品を見る <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="indicators wrap" id="indicators" role="tablist" aria-label="スライド切り替え"></div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="sec-head reveal"><span class="sec-num">01</span><h2 class="sec-title">ABOUT</h2><span class="sec-line"></span></div>
+        <div class="about reveal">
+          <div>
+            <p class="sub-label">プロフィール</p>
+            <dl class="profile-grid">
+              <div><dt>名前</dt><dd>ヨウ ブライアン</dd></div>
+              <div><dt>クリエーター名（ハンドルネーム）</dt><dd>MiDUki <span class="ipa">[ˈmʲid͡zɨk̥ʲi]</span></dd></div>
+              <div class="wide"><dt>所属</dt><dd>九州大学芸術工学部メディアデザインコース二年</dd></div>
+              <div class="wide"><dt>趣味</dt><dd>アニメ鑑賞・神社巡り・ゲーム/CG制作・コスプレ・サイダー飲み比べ</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="wrap">
+        <div class="sec-head reveal"><span class="sec-num">02</span><h2 class="sec-title">SKILLS</h2><span class="sec-line"></span></div>
+        <p class="skill-legend reveal">使えるツール ── 使用頻度・スキルレベル</p>
+        <div id="skillGroups"></div>
+      </div>
+    </section>
+
+    <section class="section" id="works">
+      <div class="wrap">
+        <div class="sec-head reveal"><span class="sec-num">03</span><h2 class="sec-title">WORKS</h2><span class="sec-line"></span></div>
+        <div class="filters" id="filters" role="group" aria-label="タグで絞り込み"></div>
+        <div class="works" id="workList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== Detail ===== -->
+  <article id="detail" aria-live="polite"></article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>最後までご覧いただき、ありがとうございました。</p>
+    <button class="btn-glow" id="contactBtn" type="button">お問い合わせ</button>
+    <ul class="socials" aria-label="連絡先">
+      <li><span>GMAIL</span><a href="mailto:shiinaayame3@gmail.com">shiinaayame3@gmail.com</a></li>
+      <li><span>GITHUB</span><a href="https://github.com/shinonome-MiDUki" target="_blank" rel="noopener">@shinonome-MiDUki</a></li>
+      <li><span>X</span><a href="https://x.com/MiDUki21213" target="_blank" rel="noopener">@MiDUki21213</a></li>
+      <li><span>INSTAGRAM</span><a href="https://www.instagram.com/miduki00" target="_blank" rel="noopener">@miduki00</a></li>
+    </ul>
+    <div class="copy">© YEUNG Brian / MiDUki</div>
+  </div>
+</footer>
+
+<!-- Contact modal -->
+<div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+  <div class="modal-box">
+    <button class="modal-x" type="button" data-close aria-label="閉じる">×</button>
+    <h2 id="contactTitle">CONTACT</h2>
+    <p class="note">ヨウ ブライアン（MiDUki）</p>
+    <div class="contact-row">
+      <div><span>GMAIL</span><br><a href="mailto:shiinaayame3@gmail.com">shiinaayame3@gmail.com</a></div>
+      <button class="copy-btn" type="button" data-copy="shiinaayame3@gmail.com">Copy</button>
+    </div>
+    <div class="contact-row">
+      <div><span>GITHUB</span><br><a href="https://github.com/shinonome-MiDUki" target="_blank" rel="noopener">@shinonome-MiDUki</a></div>
+    </div>
+    <div class="contact-row">
+      <div><span>X</span><br><a href="https://x.com/MiDUki21213" target="_blank" rel="noopener">@MiDUki21213</a></div>
+    </div>
+    <div class="contact-row">
+      <div><span>INSTAGRAM</span><br><a href="https://www.instagram.com/miduki00" target="_blank" rel="noopener">@miduki00</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="画像の拡大表示">
+  <figure><img id="lbImg" alt=""><p id="lbCap"></p></figure>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/works-cg.js"></script>
+<script src="js/works-dev.js"></script>
+<script src="js/keys.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

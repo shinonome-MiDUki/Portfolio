@@ -1,0 +1,419 @@
+/* =========================================================
+   開発系の作品（PDF ポートフォリオ ＋ Markdown）
+   ========================================================= */
+
+/* ---------- 制作効率化・プログラミング・ゲーム開発（PDF） ---------- */
+WORKS.push({
+  id: 'programming', title: '制作効率化・プログラミング・ゲーム開発', tagline: 'プログラミングを制作に活かして',
+  tags: ['ツール開発', 'パイプライン', 'ゲーム'], cover: 'programming-07.webp', hero: 'oxoria_ui.jpg',
+  tools: ['python', 'qt', 'csharp', 'unity'],
+  meta: [],
+  body: `
+<p class="lead">CG制作だけでなく、制作効率化やマルチメディア対応を目指して、プログラミングにも力を入れております。特に <strong>パイプライン効率化ツール、Maya や Blender などのDCCツールのプラグイン・アドオン開発、または PySide を用いた GUI アプリ開発を中心</strong> に取り組んできました。</p>
+${links([['GitHub リンク', 'https://github.com/shinonome-MiDUki']])}
+
+<h3>1. パイプラインデザイン</h3>
+${row(`<p>自主制作アニメーション企画九州大学芸術工学部未定研に所属しており、パイプラインシステムShellArc の開発と保守を担当しています。</p><p>Python を用いて、Discord, Cloudflare, Notion, Google Sheet を連携し、クリエーターがDiscord から簡単に作画素材のやり取りと管理ができるシステムを作りました。また Blender Python APIを用いて、Blenderから直接3Dアセットが提出できるアドオンを開発しました。</p><p>リポジトリ：<a href="https://github.com/shinonome-MiDUki/Shell_Arc" target="_blank" rel="noopener">https://github.com/shinonome-MiDUki/Shell_Arc</a></p><div class="links">${workLink('shellarc', 'ShellArc の詳細')}</div>`, grid(['shellarc_dc.jpg', 'shellarc_blender.jpg'], 2))}
+
+<h3>2. Maya スクリプト・プラグイン</h3>
+${row(`<p>標準のコピー機能は直近のコピーしか保存できない問題を解決するために開発したものであり、同時に複数の選択を保存し、いつでも呼び出せるMayaツールです。</p>`, fig('pdf/maya-copytool.jpg'), 'narrow')}
+${row(fig('maya-autoscriptingrecorder-01.webp'), `<p>Photoshopのアクション記録機能から得た発想であり、Mayaでの動作をキャプチャーし、手順のシーケンスのスクリプトを自動で生成し、ツール化することができるMayaツールです。反復作業の自動化を目的とした開発です。</p><div class="links">${workLink('asr', 'Maya AutoScriptingRecorder の詳細')}</div>`)}
+
+<h3>3. スタンドアロンアプリケーション</h3>
+${row(`<p>PureRefが「拡張性・カスタム性がない」、「ライブラリ化する機能がない」という問題を解決すべく、PySide6 を用いて独自で開発リファレンスツールです。ユーザーカスタム化を可能にするPythonスクリプティングシステムと自分のリファレンスライブラリから素早くほしい画像を検索できるセマンティック検索エンジンも実装しています。</p><div class="links">${workLink('oxoria', 'Oxoria の詳細')}</div>`, fig('oxoria_ui.jpg'))}
+${row(fig('shell_delta_ui.jpg'), `<p>Adobe AE のコマ打ち機能の不足点を補完する、そしてAEを持っていない部員でもコマ編集作業に参加してもらえるために、独自で開発したコマ打ち特化のアプリケーションです。OpenGLを用いて高速な描画と簡易エクスプレッションシステム、そしてコンテキストスイッチ回数削減などの最適化工夫も実装されており、実用的なアプリケーションを目指して開発した。</p><div class="links">${workLink('jekyll', 'Shell Jekyll Editor の詳細')}</div>`)}
+
+<h3>4. ゲームソフト</h3>
+<h4>Rainbow Soundrop</h4>
+${row(`<p>学内ゲームジャムで三日間で開発した、「声」で操作するゲームです。</p><p><strong>担当</strong>：リアルタイム音声解析と一部UIプログラミング</p><p><strong>工夫点</strong>：パフォーマンスを損なわずにリアルタイムでフーリエ解析を行うために、フーリエ解析自体をRust言語で実装し、Cargoでdll化してUnity C#からPInvoke経由で呼び出しています</p>`, fig('programming-07.webp'))}
+<h4>みむかゥわUNU</h4>
+${row(`<p>今年前半ネットで流行っていたボカロイド曲「みむかゥわナイストライ」をベースにした、個人制作の二次創作ゲームです。「初音ミク」とウノ対戦できます。</p>`, fig('programming-08.webp'))}
+<hr class="sep" style="margin:2em 0">
+${row(`<p>学内ゲームジャムで三日間で開発した、「因習村の祠を破壊して、お墓を掃除して脱出しよう」というコンセプトのリズムゲームです。</p><p><strong>担当</strong>：プログラミング全て</p><p><strong>工夫点</strong>：リズムゲームにおいて画面と音声の同期とフレーム最適化が極めて重要であり、時間計算と毎フレームのヒット条件判定の最適化を意識しました。</p>`, fig('programming-09.webp'))}
+`});
+
+/* ---------- Maya AutoScriptingRecorder（PDF） ---------- */
+const ASR_CODE = {
+start: String.raw`
+def start_record_console(self):
+    self.tempdir = tempfile.mkdtemp() #テンポラリディレクトリ作成
+    self.path = os.path.join(self.tempdir, "hfn_temp.txt") #テンポラリファイルパス作成
+    with open(self.path, "w", encoding="utf-8") as f: #テンポラリファイル作成
+        pass
+    self.ui.recordng_label.setText("Recording Action ...")
+    cmds.scriptEditorInfo(hfn=self.path, wh=True) #Mayaのスクリプトエディタの履歴をファイルに書き出し開始`,
+run: String.raw`
+def run_script(self):
+    data_storage_path = cmds.getAttr("autoscripting_node.autoscripting_data") #データ保存パス取得
+    （[省略]・・・スクリプトパスをデータ保存ファイルに基づいて作成）
+    if not os.path.exists(selected_script_path): #スクリプトパス存在確認
+        self.ui.run_error_label.setText("Script does not exist")
+        return
+    if selected_script_dir not in sys.path: #スクリプトディレクトリがsys.pathに存在しない場合追加
+        sys.path.insert(0,selected_script_dir)
+    module_name = selected_script
+    try:
+        if module_name in sys.modules:
+            del sys.modules[module_name] #強制再インポート
+        module = importlib.import_module(self.script_name)
+        module.main()
+    （・・・エラー処理）`,
+process: String.raw`
+def process_mel_commands_on_console(self):
+    self.ui.mel_command_capture_list.clear() #リストクリア
+    mel_records = [] #MELコマンド格納用リスト
+    if not os.path.exists(self.path):
+        print("File does not exist")
+        return
+    with open(self.path, "r", encoding="utf-8") as read_mel_record: #MELコマンド読み込み
+        mel_record_raw = read_mel_record.readlines()
+    for mel_record in mel_record_raw: #メルコマンド処理
+        if mel_record.startswith("import"):
+            break #import文以降無視(実行されたこのツールのスクリプトも記録されているため)
+        elif mel_record.startswith("select"):
+            continue #selectコマンドは無視(Mayaではselectの誤操作は多い・また選択はend_recordingの直前の選択に準拠しているため)
+        else:
+            mel_records.append(mel_record.strip("\n"))
+    self.ui.mel_command_capture_list.addItems(mel_records) #MELコマンドをセット`,
+generate: String.raw`
+if generated_nodes: #生成されたノードがある場合、MELコマンド内のノード名を置換
+    i = 0
+    while i < len(generated_nodes):
+        generated_node = generated_nodes[i]
+        if generated_node in mel_command:
+            mel_command = mel_command.replace(generated_node, "{new_node_" + str(i) + "[0]}") #変数に置換
+        i += 1
+if self.operating_mesh in mel_command: #操作対象メッシュ名を変数に置換
+    mel_command = mel_command.replace(self.operating_mesh, "{" + "obj}")
+if "\"" in mel_command: #ダブルクオーテーションが含まれる場合、エスケープ処理
+    mel_command = mel_command.replace("\"", "\\\"")
+python_command = f"mel.eval(f\"{mel_command}\")" #MELコマンドをPythonコードに変換
+python_script_ls.append(python_command)`,
+update: String.raw`
+selected_line = self.ui.mel_command_capture_list.selectedItems() #選択行取得
+selected_line[0].setText(self.ui.edit_mel_input_box.text()) #選択行更新
+selected_line_text = str(selected_line[0].text()) #選択行テキスト取得
+self.ui.set_to_variable_dropbox.clear()
+self.ui.set_to_variable_dropbox.addItems([str(component) for component in selected_line_text.rstrip(";").split(" ")]) #変数化部分選択ドロップダウンリスト更新`,
+addvar: String.raw`
+def add_to_variable(self):
+    （・・・選択されたMELコマンドラインを取得）
+    variable_name = self.ui.variable_name_input_box.text() #ユーザの自作変数名取得
+    （・・・既存変数名禁止処理）
+    self.variable_original_value_dict[variable_name] = selected_line_text #deleteできるように変数の元の値を保存
+    selected_variable = self.ui.set_to_variable_dropbox.currentText() #ユーザが選択した変数化するMELコマンドの部分を取得
+    selected_variable_index = self.ui.set_to_variable_dropbox.currentIndex() #ユーザが選択した変数化するMELコマンドの部分のインデックスを取得
+    if not re.match(r"[a-zA-Z_][a-zA-Z0-9_]*$", variable_name): #変数名が空白または不適切な場合
+        self.ui.addvar_warning_label.setText("Invalid variable name")
+        return
+    if selected_line_index not in self.variable_of_line_record_dict:
+        self.variable_of_line_record_dict[selected_line_index] = []
+
+    self.variable_of_line_record_dict[selected_line_index].append(variable_name) #MELコマンドラインとそこに設定された変数名を記録
+
+    if re.fullmatch(r"-?\d+", selected_variable): #整数判定
+        var_type = "int"
+        selected_line_component_list[selected_variable_index] = "{" + str(variable_name) + "}"
+    （・・・同じアプローチで浮動小数点と文字列型を判定）
+    new_selected_line = " ".join(selected_line_component_list) + ";" #選択行コンポーネントリストを結合して新しい選択行テキスト作成
+    selected_line[0].setText(new_selected_line) #MELディスプレイ更新
+    self.variable_name_dict[variable_name] = var_type #変数名と型を辞書に保存
+    （・・・UI処理）`,
+iter: String.raw`
+def set_iteration(self):
+    calculation_operator = self.ui.calculation_operator_dropdown.currentText() #演算子取得
+    selected_variable_name = self.ui.variables_list_list.selectedItems()[0].text() #変数名取得
+    try:
+        init_value = float(self.ui.init_value_input_box.text()) #初期値取得
+        if self.ui.allow_python_expression_checkbox.isChecked(): #Python式として扱う場合かどうか
+            iteration_const = self.ui.iteration_const_input_box.text()
+        else:
+            iteration_const = float(self.ui.iteration_const_input_box.text())
+        self.ui.iteration_warning_label.setText("")
+    except ValueError: #数値じゃない場合エラーメッセージを表示
+        self.ui.iteration_warning_label.setText(“Only numeric value allowed")
+        return
+    iteration_expression = f"{init_value} + (i {calculation_operator} {iteration_const})" #イテレーション式作成
+    self.variable_iteration_dict[selected_variable_name] = iteration_expression #辞書に保存
+    （・・・UI処理）`
+};
+const box = (n, l, t, w, h) => `<span class="box" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"><b>${n}</b></span>`;
+WORKS.push({
+  id: 'asr', title: 'Maya AutoScriptingRecorder', tagline: 'ツールを作るツール',
+  tags: ['ツール開発'], cover: 'maya-autoscriptingrecorder-01.webp', hero: 'maya-autoscriptingrecorder-01.webp',
+  tools: ['maya', 'python', 'qt'],
+  meta: [['制作時間', '29時間'], ['使用ライブラリ', 'maya.cmds\nPySide6']],
+  body: `
+${links([['GitHub', 'https://github.com/shinonome-MiDUki/Maya-AutoScriptingRecorder/tree/main', 'shinonome-MiDUki/Maya-AutoScriptingRecorder']])}
+<h3>開発動機</h3>
+<p>Mayaでは繰り返し（Gキー）やDuplicate Specialなど、繰り返し作業のための機能が多く標準搭載されています。しかし、これらの機能には、さまざまな制約があります：</p>
+<ul>
+<li>Gキーは直前の動作しか繰り返すことができず、一連の動作繰り返して行うことはできない</li>
+<li>Gキーでは、全く同じく直前の動作を繰り返すことしかできず、パラメータを調整することはできない</li>
+<li>Duplicate Specialでは、単純な計算でバリエーションを作ることしかできず、しかも対象はメッシュのトランスフォームのみである</li>
+<li>動作を保存し、再利用することはできない</li>
+</ul>
+<p>これらの制約を解決すべく、本ツールの開発に取り組みました。</p>
+
+<h3>解決方針</h3>
+<p>「連続動作を再現する」と言えば、まず思いついたのは普段のCG作業でもよく利用しているスクリプトエディタのログ記録です。「Mayaでは、エディタ上で実行された動作に対応するMELコードがすべてログに記録しているから、記録されたMELを、異なる物体に再利用できるスクリプトに変換できるツールがあれば、標準繰り返しツールの制約を解決できるのではないか」という発想は、本ツールに基本となる仕組みです。</p>
+
+<h3>GUI設計</h3>
+${row(`<p>本ツールの仕組みはかなり複雑ですので、ユーザ体験を考慮した使いやすいツールにするためには、GUIデザインが複雑になり、maya.cmdsやMELのUI作成機能だけでは対応できないと判断しました。そのため、本ツールのGUIはQt Designerで作成し、PySide6でプログラミングされました。</p>`, fig('maya-autoscriptingrecorder-02.webp'))}
+
+<h3>機能紹介</h3>
+<div class="annot-cols"><span>A 動作記録・再生</span><span>B スクリプトエディタ</span><span>C 変数エディタ</span></div>
+<div class="annot">
+  <img src="${A('maya-autoscriptingrecorder-01.webp')}" alt="AutoScriptingRecorder の画面と機能番号" loading="lazy">
+  ${box('①', 1, 2, 25, 16)}${box('②', 1, 22, 25, 30)}${box('③', 28, 1, 40, 52)}${box('④', 28, 55, 40, 43)}${box('⑤', 69, 1, 30, 11)}${box('⑥', 69, 14, 30, 56)}${box('⑦', 69, 72, 30, 26)}
+</div>
+
+<h3>A 動作記録・再生</h3>
+<p>ここで、ユーザーはエディタ上の動作を記録したり、記録した動作を選択中のオブジェクトに対して実行したりすることができます。</p>
+<h4>① アクションレコーダー</h4>
+<p>Start Recordボタンを押すと、そこから行われた動作はすべてキャプチャー（レコーディング）されます。End Recordボタンを押すと、レコーディングを終了できます。</p>
+<h4>② スクリプトシェルフ</h4>
+<p>このMayaAutoScriptingRecorderで作成し保存したスクリプトの一覧から、実行したいスクリプトを選択し、ワンクリックで現在エディタで選択中のオブジェクトに対し実行できます。また、スクリプトシェルフからスクリプトの削除・編集もできます。</p>
+${fold('関連コードスニペット（start_record_console関数より）', code('start_record_console', ASR_CODE.start))}
+${fold('関連コードスニペット（run_script関数より）', code('run_script', ASR_CODE.run))}
+
+<h3>B スクリプトエディタ</h3>
+<p>ここでは、キャプチャーされたMELコマンドと生成されたPythonスクリプトが表示されます。ユーザはここで、カスタムしたいMELコマンドを選択したり、生成されたPythonスクリプトを直接編集したりすることができます。</p>
+<h4>③ MELディスプレイ</h4>
+<p>キャプチャされたMELコマンドがここで表示されます。コマンドをクリックしたら、右の変数エディタ（図の緑のCエリア）が展開されます。ユーザは選択したMELコマンドに対してさまざまなカスタム化ができます。また、UIを生成するかどうかを選択することも可能です。</p>
+<h4>④ Pythonエディタ</h4>
+<p>MELディスプレイのGenerate Scriptボタンを押すと、変数エディタなどでの設定に基づいてPythonスクリプトが生成されます。ここで、ユーザーはPythonを直接編集したり、自分のスクリプトシェルフに保存・登録したりすることができます。</p>
+${fold('関連コードスニペット（process_mel_command_on_console関数より）', code('process_mel_commands_on_console', ASR_CODE.process))}
+<p class="note">＊＊このツールで使われているコード生成ロジックは複雑で、コードの分量も大きいですので、ここではコアの一部分のみ取り上げます。気になる方はソースコード第348~487行をご参照いただけたら幸いです</p>
+${fold('関連コードスニペット（generate_python_fucntion関数より抜粋）', code('generate_python_fucntion', ASR_CODE.generate))}
+
+<h3>C 変数エディタ</h3>
+<p>これは本ツールの最も独特な機能です。ユーザはキャプチャされたMELコマンドの任意部分を変数化し、そして生成されたPythonツールのUIから調整できます。さらに、MELコマンドの任意数値部分をランダム化したり、選択順序に基づいてバリエーションをつけたり（イテレーション）することも可能です。これにより、このツールは単なる「動作を複製するツール」だけでなく、より汎用的な「ツールを生み出せるツール」へと進化します。ノンプログラマーのアーティストの方もこのツールを使えば、テクニカルアーティストやエンジニアなどを経由せずに、必要なツールを自力で必要な時その場でノーコード作成することができます。</p>
+<h4>⑤MELエディタ</h4>
+<p>MELディスプレイで選択したMELコマンドを編集できます。</p>
+${fold('関連コードスニペット（update_mel関数より抜粋）', code('update_mel', ASR_CODE.update))}
+<h4>⑥変数設定</h4>
+<p>ここで、ユーザはドロップダウンリストから選択したMELコマンドの任意部分を変数化し、命名することができます。ここで変数化された部分については、後ほどのPythonスクリプト生成でUIもつけられます。さらに、variable listから変数を選択し、Randomize Variableボタンを押すと、in rangeで設定された範囲で当該変数がランダム化されます。この機能は自然物の造形や散らかしの表現などに大変重宝しています。また、重複変数名などが設定されたとき、エラーメッセージが赤文字で表示されるなど、UI面でも工夫しました。</p>
+${fold('関連コードスニペット（add_to_variable関数より抜粋）', code('add_to_variable', ASR_CODE.addvar))}
+<h4>⑦イテレーション設定</h4>
+<p>Add iterationチェックボックスにチェックをつけると展開されます。ここでは、ユーザは自分が設定した任意の数値変数に対して、イテレーション効果（複数選択の場合、選択順序によって各オブジェクトが設定された規則通りに変化します）をつけることができます。initial valueは当該変数最初の値（選択された最初のオブジェクトの場合の値）を設定することができ、その下ではイテレーションの数式を設定できます（ドロップボックスで演算子、インプットボックスで数字）。例えば、変数xscaleに対し、initial valueを1、数式をindex * 0.2に設定したら、各オブジェクトに対するxscaleの値は1+index*0.2となります。さらに、Allow Python Expressionを有効にすると、インプットボックスに入力された内容はPythonコードとして評価され、より高度なバリエーション表現をローコードで実現できます。</p>
+<p class="note">＊＊ここではイテレーション式の生成のみ掲載しています。その応用については、前記と同様にソースコードの第348~487行をご参照ください</p>
+${fold('関連コードスニペット（set_iteration関数より）', code('set_iteration', ASR_CODE.iter))}
+`});
+
+/* ---------- Oxoria（Markdown） ---------- */
+WORKS.push({
+  id: 'oxoria', title: 'Oxoria', tagline: 'クリエーターのためのリファレンスコレクションツール',
+  tags: ['ツール開発'], cover: 'oxoria_ui.jpg', hero: 'oxoria_ui.jpg', tools: [],
+  meta: [['担当箇所', '基本全部（8月25日から外部プルリクエストを受け付けはじめ、後ほどOSSプロジェクトとして発表予定）']],
+  body: `
+${links([['リポジトリ', 'https://github.com/shinonome-MiDUki/oxoria', 'Oxoria'], ['ドキュメント', 'https://github.com/shinonome-MiDUki/oxoria/blob/main/README.md', 'Oxoria Docs']])}
+<p class="lead">PureRef など、既存のリファレンスソフトへの不満足により開発したソフトウェアです。</p>
+<p>既存の同類ソフトにない、<strong>リファレンスライブラリ、セマンティック検索、スクリプトによるカスタマイズ、ヘッドレス操作などの機能</strong>が搭載されています。</p>
+<div class="keep">${panel('QUICK START', `<p><code>pip install oxoria</code> でクイックスタート</p><p><code>oxoria</code> で起動</p><p><code>oxoria --reset</code> または <code>oxoria -r</code> でリセット</p>`)}</div>
+
+<h3>UI紹介</h3>
+${fig('oxoria_ui.jpg', '', 'Oxoria_UI')}
+<ol><li>メニューバー</li><li>検索バー</li><li>リファレンスライブラリ</li><li>コマンドエディター</li><li>キャンバス</li></ol>
+
+<h3>リファレンスライブラリ</h3>
+<p>ユーザーはリファレンス画像にキャプションをつけて、自分のリファレンスライブラリに登録することができます。</p>
+<p>ライブラリに登録されたリファレンスは将来も使うことができます。</p>
+<p>もちろん登録せずキャンバスに配置することも可能です。</p>
+<p><strong>今後：</strong></p>
+<ol>
+<li>タグ機能を実装したい</li>
+<li>Florence-2 などの軽量な VLM モデルを組み込むことで、キャプションを自動提案できるようにしたい</li>
+<li>現在キャンバス拡大縮小は<code>Ctrl + +</code>と<code>Ctrl + *</code>で対応していますが、マウスやタッチパッドで直感的にサイズ変更できるようにしたい</li>
+</ol>
+
+<h3>セマンティック検索</h3>
+<p>リファレンスライブラリが膨大になってしまっても、欲しいリファレンスを簡単に見つけ出すために、セマンティック検索を実装しています。</p>
+<p>例えば、「神」と検索したら、「神社」や「巫女」などのキーワードもヒットされます。</p>
+<p><strong>軽量な sentence transformer モデルをもとに、tokenizers、onnxruntime と faiss-cpu を用いて実現しています。</strong></p>
+<p>もちろん従来のキーワード検索も使用可能です（difflib.SequenceMatcher を通じて Ratcliff-Obershelp アルゴリズムで実装）。</p>
+${panel('工夫点', `<p>当初、モデルサイズ300MB以下、ソフト起動時間4秒以内という制約を課していたので、最適化のため様々な工夫をしました。</p><ol>
+<li>paraphrase-multilingual-MiniLM をモデルとして採用しており、元のモデルサイズは480MBもあり、制約を超えてしまったため、optimum.onnxruntime を AVX-512 VNNI 命令セットでモデルの重みを FP32 から INT8 に圧縮し、動的量子化を行った上で、ONNX変換を行うことで<strong>精度を落とさずにモデルサイズを 289MBに抑えました</strong></li>
+<li>当初はランタイムで transformers と optimum.onnxruntime を使用しており、AutoTokenizer などの便利な組み込む関数があるものの、ライブラリ自体が巨大なため、起動時間が8秒であり、メモリ使用量も理想的ではなかった。そのため、tokenizers と onnxruntime といったより低レベルで軽量なライブラリに移行し、AutoTokenizer などの効果を自前実装することで、<strong>アプリの起動時間を2秒程度の抑えた。</strong></li></ol>`)}
+<p><strong>今後：</strong></p>
+<ol><li>開発に使った重いライブラリを配布パッケージから徹底的に排除し、配布物のサイズを減らしたい</li></ol>
+
+<h3>スクリプトによるカスタマイズ</h3>
+<p>本ソフトは、UIとバックエンドロジックの分離を徹底しており、UI上の全ての操作は、cmdディレクトリ下にあるクラスの関数に対応する。</p>
+<p>AppAPI（アプリ全体に関する操作）、CanvasAPI（キャンバス操作）、ConfigAPI（設定内容の操作）、CvAPI（OpenCV実行基盤）、IoAPI（ファイル操作）、PackageAPI（プラグイン管理と操作）、ResourcesAPI（リファレンスライブラリ操作）、SearchAPI（検索機能へのアクセス）が提供されています。</p>
+<p>よって、標準UIを経由せずに、ユーザーは関数を呼び出すことで、自分のワークフローに最適なカスタムスクリプトやカスタムUIを作成することができます。</p>
+<p>PackageAPI というクラスも用意されており、<code>__oxoplugin__.py</code> というエントリポイントを定義するだけで、<strong>自分のツールを Oxoria のプラグインとして登録することができます。</strong></p>
+<p>Oxoria のソースコードを一行も変更せずに、さまざまな拡張機能が実装可能です。</p>
+<p>また、UI要素の見た目や各デフォルトパラメータ値、そしてメニューバーの配置も、全てjsonファイルで管理されており、ユーザーがカスタム化することができます。</p>
+<p>さらに、プログラマブル画像処理も実装されており、コンテキストメニューから直接opencvのコードを選択中の画像に対し実行することができます。</p>
+<p>これにより、制作したいアートスタイルによって、リファレンスの見た目を柔軟に調整・変更することが可能です。</p>
+${panel('工夫点', `<p>プラグイン優先の設計のため、「プログラミングができないと使いづらい」ことになりがちですので、<strong>プログラミング経験のないアーティストやデザイナーも簡単に使用できるように UX面の工夫をしました。</strong></p><ol>
+<li>バニラの状態でもスムーズに使えるように、基本的な機能をstd_menu_cmdとしてまとめ、デフォルトのメニューバーから使えるようにするなど、スクリプトを書かなくても使用できるようにしています</li>
+<li>インアプリのスクリプト実行環境が整備されており、画面下部にあるコマンドラインにスクリプトを実行することができ、コンソール出力を開くこともできます。また事前に設定画面でコードエディタの実行ファイルパスを登録しておけば、好きなコードエディタを開いてスクリプトを作成することも可能です。「>数字」で前に実行したコードを呼び出したり、「:アルファベット」でショートカットに登録されたスクリプトを実行したりすることもできます。</li>
+<li>モノクロ化などの常用な画像処理は、ワンクリックで出せるように標準搭載されています</li>
+<li>メニューのAPIリファレンスから、HTMLのドキュメントファイルをブラウザで開くことができ、いつでも参照できるリファレンスを用意しています</li></ol>`)}
+
+<h3>ヘッドレス操作</h3>
+<p>アーティストは作品を制作していなくても、普段ネットで「今後参考になりうる」画像を見かけることが多いことから生まれた機能です。</p>
+<p>この機能をオンにしたら、メインアプリを閉じても、アプリを起動せずに Ctrl+O キーでスクリーショットして、そのまま自分のリファレンスライブラリに入れることができます。</p>
+
+<h3>重複検出</h3>
+<p>画像の画素に基づくハッシュをライブラリにある各画像に付与しており、同じ画像の重複登録を避けます。</p>
+`});
+
+/* ---------- ShellArc（Markdown） ---------- */
+WORKS.push({
+  id: 'shellarc', title: 'ShellArc', tagline: 'セルアニメの制作パイプラインを支える',
+  tags: ['パイプライン', 'ツール開発'], cover: 'shellarc_dc.jpg', hero: 'shellarc_desktop.jpg', tools: [],
+  meta: [['担当箇所', '基盤コードの全部（PyCon JP 2026 を経て外部プルリクエストを受け付けはじめ、プルリクエストのレビューワーも担当しています）']],
+  body: `
+${links([['リポジトリ', 'https://github.com/QU-miteiken-shelltech/Shell_Arc/tree/shellarc_2026', 'ShellArc'], ['ドキュメント', 'https://github.com/QU-miteiken-shelltech/Shell_Arc/blob/main/README_jpn.md', 'ShellArc Docs'], ['Discord ボットコマンドリファレンス', 'https://qu-miteiken-shelltech.github.io/Shell_Arc/#errcode', 'ShellArc Discord']])}
+<p class="lead">ShellArc は、単なるアセット管理アプリではなく、<strong>日本アニメ制作のレイアウト、原画から撮影、編集までの全工程を管理するバックエンドフレームワークライブラリです。</strong></p>
+<p><strong>未定研という105人が所属している自主制作アニメーション企画の制作現場を現役で支えているフレームワークです。</strong></p>
+
+<h3>アーキテクチャー</h3>
+${fig('shellarc_architecture.jpg', '', 'ShellArcアーキテクチャ')}
+
+<h3>105人のアニメーション企画の基盤パイプラインとしてのShellArc</h3>
+<p>未定研では、去年までDropboxやメガファイル便のリンクの送り合いでデータを管理していましたが、部員数の大幅な増加により、手動管理の破綻が露呈し、データ構造がカオス化し、データフローも破綻しはじめました。</p>
+<p>そこでパイプラインの整備とパイプラインツールの開発を提案し、ShellArc の発端となり、同時に部内技術機関である ShellTech も設置しました。</p>
+<p>ShellArc の中核である shellarc_core モジュールを中心に、Discord ボットとデスクトップアプリケーションをフロントエンドとして展開しています。また、3Dワークフロー統合のため、ストレージサーバーと直接やりとりできる Blender アドオンを開発し、Blender を出ずにCGファイルのサーバー同期ダウンロード、修正、提出を完結できる作業体験を実現しました。相互上書きを回避するための排他ロック機能もついています。</p>
+<div class="grid c3">
+  ${fig('shellarc_dc.jpg', 'Discord ボットの使用例')}
+  ${fig('shellarc_desktop.jpg', 'ShellArc Desktop アプリの使用例')}
+  ${fig('shellarc_blender.jpg', 'ShellArc Blender アドオンの使用例')}
+</div>
+
+<h3>Gitを用いた強力なバージョン管理機能とユーザー体験の両立</h3>
+<p>shellarc_core の本質は <strong>アニメ制作に特化した特殊なGitサーバーバックエンド</strong> です。</p>
+<p>アニメ制作において、過去の修正バージョンを参照したい、または戻したいという状況が多く、また割り振り済みのカット、提出済みのカット、検査済みのカットなどといった、多岐にわたる状態の管理も必要であるため、<strong>Gitの強力なバージョン管理の考え方をアニメ制作のワークフローに転用することで対応しました。</strong></p>
+<p>巨大なアセットファイル本体は Cloudflare の R2 ストレージに保存し、サーバー上のGitリポジトリでは Cloudflare R2 でのオブジェクトへのポインタを管理するようにしています。</p>
+<p>Gitの操作は、アニメ制作の各工程として再解釈され、一個一個の関数としてラッピングされています。</p>
+<p>例えば「作画監督確認」という作業は、「pendingブランチにあるファイルをmainブランチにマージしコミットする」ことになります。</p>
+<p>これにより、アーティストはGitを全く意識しなくても、<code>..up</code>（アップロード）、<code>..dl</code>（ダウンロード）、<code>..appr</code>（作監検査）などの直感的な Discord コマンドでシステムをスムーズに利用できます。</p>
+${panel('工夫点', `<ol>
+<li>アーティストや制作進行などのユーザーに寄り添い、いかに「ユーザーの負担を減らすか」という課題に注力しました。例えば Discord には容量制限があるため、別の大容量ファイルアップロード用ウェブアプリを作る考えもあったが、「別のアプリに移行する」手間を省くために、<strong>Discord から直接署名付き URL を埋め込んだ HTML ファイルを発行できるようにし、ファイルをダウンロードしクリックするだけでブラウザで簡易なアップロードUIが立ち上がるようにしました。</strong></li>
+<li>一般ユーザーにとっての使いやすさを維持しつつ、保守者や管理者などがより高度な操作ができるために、<strong>SAPYC（ShellArc Python Binding Command）という内部エクスプレッションシステムを開発し、フロントエンドから安全に ShellArc コアにあるより高度なメソッドを実行することができます。</strong></li></ol>`)}
+
+<h3>四回にわたるリファクタリング</h3>
+<p>ShellArc が今の形になるまで、アーティストの使用体験とシステムの保守性を向上させるために、4回のリファクタリングを経験しました。</p>
+<ul>
+<li><strong>初代</strong>：Streamlit のフロントエンドと Firebase を用いた自作の簡易バージョン管理ロジック → 既存のDiscordワークフローを捨てたくないという要望により二代目へ</li>
+<li><strong>二代目</strong>：Discord ボットをフロントエンドに据え、「作品づくり新歓」という「一日でアニメを制作する」自部の新歓イベントで実運用（ドッグフーディング）→ フロントエンドとバックエンドの密結合、そして過度に複雑な依存関係によるコードの保守性と柔軟性の低さが露呈し三代目へ</li>
+<li><strong>三代目</strong>：コアロジックを書き直し、階層構造のライブラリ形式を正式的に採用（「フロントエンド＞ビジネスロジック層＞クラウドIO層＞クラウド認証層＞設定層＞例外処理層」の一方向の依存関係）・Dockerの導入 → Firebaseの自作簡易バージョン管理は大規模なプロジェクトにおいて堅牢性に欠けることより四代目へ</li>
+<li><strong>四代目</strong>：Gitを用いたコアロジックを正式的に実装 → 本番運用へ</li>
+<li><strong>五代目（現在開発中の次期リリース <code>main</code>）</strong>：未定研内製のデータベースエンジン MSK Core をバックエンドとする、リモート作業に対応した分散型統合制作管理ツールを目指す</li>
+</ul>
+
+<h3>現場のためのツールを目指して</h3>
+<p>現場の役に立つツールを目指して、アニメ制作のワークフローとアーティストの作業を理解し、様々な工夫をしました。</p>
+<ol>
+<li><strong>柔軟な対応ができるシステム</strong>：変化が多い制作現場に備え、「ツール側のせいでできない」ことをなくすために、ハードコードをなるべく避け、プロジェクトによって変わる設定を独立した設定ファイルで管理し、設定層のコードで処理しています。また、「カットごとに異なるアセット数」、「急遽新しいカットを入れることによるカット番号のずらし」、「他カットの素材の流用」なども標準機能で簡単に可能になっています。</li>
+<li><strong>バックエンド独立のライブラリ形式がもたらすフロントエンドの自由度</strong>：バックエンドとフロントエンドが分離されているため、実際の需要に応じて、新しいツールを素早く開発することができます。例えば未定研では、「ローカルで提出された素材を一括ダウンロードしたい」という監督と撮影・編集担当からの要望があり、通常の Discord ボットと全く同じ shellarc_core バックエンドを持つ ShellArc Desktop を開発しました。</li>
+</ol>
+
+<h3>クリエーターファーストのアプローチ</h3>
+<p>制作管理のツールは、制作の中心であるクリエーターに安心して使ってもらえないと意味ありませんので、クリエーターの使用体験を最優先にしたアプローチを取っています。</p>
+<p>「The most profound technologies are those that disappear」という考え方をもとに、クリエーターになるべき新しい認知コストをかけずに、クリエーターの作業体験とチーム全体のワークフロー効率を改善できるツールを目指しています。</p>
+<ol>
+<li><strong>ヒアリングとフィードバック</strong>：「要望したら対応してもらえる」「意見言っても迷惑ではない」信頼感を育て、常にクリエーターの要望と相談を積極的に受け、早期に形にしてシステムに組み込むことを心がけています。（実際、ローカルでhtmlを開けないモバイルデバイスからでも大容量ファイルファイルをアップロードするための「..iupbig」クラウド一時ホスティング機能、ローカルに一括ダウンロードしたいという要望から生まれたShellArc Desktop、制作進捗によって絵文字をつける機能などは全部運用中でクリエーターの要望から生まれました）</li>
+<li><strong>クリエーターのニーズを観察して自主的に取り組む</strong>：クリエーターからの要望を待つだけでなく、チャットや議事録などの制作状況を見て、クリエーターのニーズを見極め、エンジニアの視点から新しい機能を追加したり、操作方法を見直したりするようにしています。（実際、制作進行が簡単に提出を代行したいという要望から生まれた提出代行モード、.clipファイルの解析操作ツール、自動zip化圧縮ツールなどはエンジニア側から追加され、現場で重宝されたものでした）</li>
+<li><strong>クリエーターが使い慣れているワークフローとプラットフォームを捨てない</strong>：新しいツールに慣れさせるのではなく、できるだけ既存のワークフローを破壊せずに、新しいシステムを取り付ける考え方に則っています。例えば、未定研での ShellArc フロントエンドは、部内の制作で使ってきた Discord の拡張機能として実装されており、人事管理やスケジュール管理の可視化のために、ずっと使用されてきた Google Sheets とも連携しています。</li>
+<li><strong>専門用語の排除</strong>：クリエーターが制作に専念できるように、ShellArc 内部の技術的、専門的な用語をできるだけユーザーに見せないようにしています。例えば ShellArc の例外クラスでは、操作ミス、設定ミスなどを直感的なメッセージとして表示し、想定外のエラーまたはクリエーター側で自力で解消できないエラーなどは、技術班に誘導するようにしています。</li>
+<li><strong>かかる手間をなるべくエンジニア側で吸収する</strong>：デスクトップアプリをインストール・セットアップするためにシェルスクリプト、自動アップデートのためのストリーミングロジックなどを実装することで、ツールの導入・利用負担を最小にしています。</li>
+</ol>
+
+<h3>ユーザーサポート</h3>
+<p>「わからない」ことが作業の妨げにならないように、ユーザーサポートに心がけています</p>
+${row(`<h4 style="margin-top:0">1. 生成AI活用</h4><p>RAG技術を活用し、AIテクニカルサポートボットを構築し提供しています</p>`, fig('shellarc_nuru.jpg', '', 'チャットボット'))}
+${row(`<h4 style="margin-top:0">2. コマンド生成</h4><p>複雑なSAPYCコマンドを自動生成できる生成器をドキュメントページに埋め込んでいます</p>`, fig('shellarc_sapycgen.jpg', '', 'SAPYC生成器'))}
+<h4>3. 専用サポートルーム</h4>
+<p>Discordの制作チャンネルに ShellArc のテクニカルサポート専用のチャンネルを作成してあります</p>
+
+<h3>オープンソース化</h3>
+<p>ShellArc は未定研発のオープンソースフレームワークですので、運用だけでなく、OSSプロジェクトとしての宣伝にも力入れています。</p>
+<p><strong>7月に開催された日本最大級の Python カンファレンスである PyCon JP で、スプリントリーダープロジェクトとして参加し、初めての外部開発者によるコントリビュートを獲得しました。</strong></p>
+<p><strong>11月に開催されるオープンソースカンファレンス山口にも登壇発表をしました。</strong></p>
+<p>また、外部からの AI エージェントによるプルリクエストも現れたため、プロジェクトの設計思想を固め、生成AI対応も急いでいます。</p>
+`});
+
+/* ---------- Shell Jekyll Editor（Markdown） ---------- */
+WORKS.push({
+  id: 'jekyll', title: 'Shell Jekyll Editor', tagline: 'アニメコマ打ちとタイムライン操作に特化したツール',
+  tags: ['ツール開発'], cover: 'shell_jekyll_newui.jpg', hero: 'shell_jekyll_newui.jpg', tools: [],
+  meta: [],
+  body: `
+${links([['リポジトリ', 'https://github.com/QU-miteiken-shelltech/Shell_Jekyll', 'Shell Jekyll'], ['ドキュメント', 'https://github.com/QU-miteiken-shelltech/Shell_Jekyll/blob/main/manual.md', 'Shell Jekyll Docs']])}
+<p class="lead">既存の After Effects などでは実現しにくい、あるいは手間がかかる<strong>柔軟なコマ打ちと複雑なタイムリマッピングに特化した</strong>、ShellTech 内製のセルアニメーションタイムライン編集ソフトです。</p>
+<p>PySide6（GUIフレームワーク）とOpenGLをベースとしたソフトウェアです。</p>
+
+<h3>UI紹介</h3>
+${fig('shell_jekyll_newui.jpg', '', 'Shell_Jelyll_UI')}
+<ol>
+<li>インポートボタン</li>
+<li>メイン映像ウィンドウ</li>
+<li>リファレンス映像（Vコンなど）ウィンドウ</li>
+<li>連番画像参照ウィンドウ（どの連番画像がどんな見た目なのか、メイン映像をいじらずに確認できる）</li>
+<li>プレイボタン</li>
+<li>エクスプレッションエディタ</li>
+<li>レイヤーエディタ</li>
+</ol>
+
+<h3>クリーンコードへの配慮</h3>
+<p>コードと<strong>関数責務の分離</strong>を徹底し、どの機能のコードをどこで参照できるかがすぐわかるようなコード構成に心がけています。</p>
+<p>各関数の入力、出力と処理や副作用を明確にし、アプリケーションを拡張する際、新しいロジックをスムーズに既存のロジックに挟めるようにしています。</p>
+<p>また、巨大化したUIコードは <strong>mixim</strong> の手法を使って分割し、より保守しやすいコードにリファクタリングしました。</p>
+
+<h3>GPUを駆使した描画</h3>
+<p>大量な連番画像を安定して30fpsでリアルタイムで再生するために、<strong>標準の QImage ではなく、OpenGL を用いてより低レベルから再生システムを実装しました。</strong> また、レイヤー構造は OpenGL の GLSL fragment shader で実現しています。</p>
+<p>当初はリアルタイムで OpenGL テクスチャを生成し描画していたが、通常の編集作業中では動作するものの、CPUからGPUへのデータ転送コストとOpenGLコンテクストスイッチコストがかかり、リアルタイム再生ではコマ落ちが発生しました。</p>
+<p>そのため、すべての連番画像をあらかじめテクスチャ化しVRAMに転送し、再生時はVRAMでのテクスチャへのポインタの配列をスイッチすることで最適化を図りました。</p>
+<p>しかし、連番画像の合計サイズが巨大になってしまうと、VRAMが圧迫してしまうため、<strong>編集時はリアルタイムテクスチャ生成で、再生時は事前生成とキャッシュという二アプローチを併用しており</strong>、再生後のキャッシュクリアとメモリ解放にも心がけています。</p>
+<p>また、連番画像を内部でインデックスで管理しているため、使い回しの場合でもメモリ消費は1枚分です。</p>
+<p>テクスチャがキャッシュされている間、新規テクスチャを生成するとコンテキストスイッチによりキャッシュされたテクスチャがC++側で破棄され、アプリ側でそのポイントを参照しようとするとOSのセグメンテーションフォルトを引き起こしてしまいました。</p>
+<p>それに対応すべく、<strong>メモリにテクスチャポインタがキャッシュ保持されている間はテクスチャ生成ではなくポインタのスイッチを強制し、コンテキストスイッチを禁止するロジックを実装しました。</strong></p>
+
+<h3>エクスプレッションシステム</h3>
+<p>タイムリマッピングは、規則的な操作が多いため、<strong>TCL と CEL の二つの言語によるエクスプレッションシステムを提供しています。</strong></p>
+<p>TCL はより複雑な関数を記述することができ、CEL は気軽に書ける一行エクスプレッションに特化しています。</p>
+<p>また記述したTCL関数をプロジェクトファイルに埋め込み、他の作業者に配布することもできます。</p>
+<p>エクスプレッションが書けないクリエーターもスムーズに利用できるように、ループや三コマ打ちなどの常用なパターンをプリセットとして標準搭載しています。</p>
+
+<h3>今後について</h3>
+<p>まだ開発早期のため、不完備なところが多く、今後も改善していきたいところが多く残っています。</p>
+<ol>
+<li><strong>外部統合</strong>：nostal.net という画像処理ウェブアプリの作者からコード利用の許諾を得て、そのカラーグレーディンとエフェクトのシェーダーコードをプラグインとしてShell DELTAに搭載し、総合撮影ソフトウェアに仕上げる予定です</li>
+<li><strong>スクリプティング機能</strong>：ロジックとUIの分離を見直し、Pythonなどのスクリプト言語でカスタム化できるようにしたい</li>
+<li><strong>レイヤー・タイムシート対応</strong>：CSV形式のタイムシートに対応する予定です。マルチレイヤーエディタはまだ新機能なため、デバッグとUI/UX改善が必要です</li>
+<li><strong>ストリーミングロード実装</strong>：連番画像が膨大になると、物量的にVRAMが限界を迎え、オーバーフローしてしまいますので、連番画像をチャンクに分けて、バックグラウンドストリーミングロードで解決していきたい</li>
+<li><strong>例外処理</strong>：現在、「仕様書通りに操作したら動作する」ソフトウェアになっていますが、想定外の操作や誤操作などにまだ弱いため、より強力で包括的な例外処理が必要です</li>
+</ol>
+`});
+
+/* ---------- NUDEC（Markdown） ---------- */
+const chain = arr => `<ol class="chain">${arr.map(s => `<li>${s}</li>`).join('')}</ol>`;
+WORKS.push({
+  id: 'nudec', title: 'NUDEC', tagline: 'GPUネイティブの高速映像規格',
+  tags: ['ツール開発'], cover: null, hero: null, tools: [],
+  meta: [],
+  body: `
+${links([['リポジトリ', 'https://github.com/QU-miteiken-shelltech/Shell_NUDEC', 'NUDEC']])}
+<p class="lead">Shell DELTA と同じく、早期開発中のプロジェクトです。</p>
+<p>Shell DELTA の高速描画エンジンとして開発したもので、のちコンテナ規格プロジェクトとして独立したものです。</p>
+<p><strong>KTX2 テクスチャ圧縮規格を用いた ShellTech 製の GPU ネイティブメディアコーデックとコンテナであり</strong>、今まで使用してきた VDMX の代わりに、未定研の次世代劇場上映システムコアと予定されているものです。</p>
+<p><strong>なお仕様とパイプライン設計は自分で行なったものの、エンコーダの初期実装とCMake コンフィグは生成AIを活用しています。</strong></p>
+
+<h3>コンセプト</h3>
+<p>CPU負担をなるべく減らし、GPUをフル活用した映像再生規格をコンセプトとしています。</p>
+<p>技術的にはテクスチャを KTX2 に準拠し圧縮することで、クオリティを維持しつつ VRAM 使用量を抑えています。</p>
+<p>またオーバーフローを避けるためにチャンクごとのストリーミングローディングを採用しており、各チャンクは texture array として管理されるため切り替えが極めて高速である。</p>
+
+<h3>パイプライン</h3>
+<h4>エンコード：</h4>
+${chain(['PNG連番画像', 'KTX2で圧縮', 'N枚ごとに一個のチャンクにする', '全てを <code>.nuanim</code> バイナリファイルに書き込む'])}
+<h4>デコード（再生）：</h4>
+${chain(['プレーヤーから再生', 'Python から OpenGL コンテキストを宣言', 'C++ にコンテキストバンドルを渡す', 'C++でコンテキストを設定', 'VBOを定義', 'C++で <code>.nuanim</code> バイナリヘッダーを読み込む', 'チャンク0と1を OpenGL 3D Texture に変換', '<code>std::array&lt;GLuint, 2&gt;</code> に書き込み PyBind11 経由で Python に渡す', 'Python がテクスチャを参照', 'VBO経由でレイヤーを切り替える', 'チャンク0の再生が終わった時点で C++ に更新命令', 'C++が2チャンク目を処理し、<code>[1チャンク目, 2チャンク目]</code> の <code>std::array&lt;GLuint, 2&gt;</code> を返す', '以上を繰り返す'])}
+<h4>終了処理：</h4>
+${chain(['上映終わり', 'Textureを破棄', 'VRAM 解放', 'ガーベジコレクション'])}
+<p>現在はエンコーダとデコーダを実装しており、これからは PyBind の実装に進みます。</p>
+`});
