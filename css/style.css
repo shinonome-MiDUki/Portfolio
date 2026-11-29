@@ -306,9 +306,9 @@ hr.sep{border:0;height:1px;background:linear-gradient(90deg,var(--line-hover),tr
 
 /* ---------- Compact (要点) layout ---------- */
 .d-body .seg{padding-top:8px}
-.keys{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
-.keys li{position:relative;margin:0;padding:10px 16px 10px 34px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:var(--ink-2);font-size:15px;line-height:1.75}
-.keys li::before{content:"";position:absolute;left:15px;top:20px;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent-glow)}
+.keys{list-style:none;padding:14px 18px;margin:0 0 14px;display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.keys li{position:relative;margin:0;padding-left:18px;color:var(--ink-2);font-size:15px;line-height:1.75}
+.keys li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent-glow)}
 .keys b{color:var(--ink);font-weight:700}
 details.more{background:transparent;border-style:dashed;margin:0 0 18px}
 details.more summary{font-size:13px;color:var(--muted);letter-spacing:.06em}
@@ -322,7 +322,7 @@ details.more .row{grid-template-columns:1fr}
 .mg .grid,.mg .ba,.mg .flow{margin:0}
 .mg-label{grid-column:1/-1;margin:6px 0 -4px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--accent)}
 .d-body .quote{margin-top:10px}
-.d-body .keys{padding-left:0;margin-left:0}
+.d-body .keys{padding-left:18px;margin-left:0}
 
 /* ---------- In-place folds (v2) ---------- */
 details.more{border:1px dashed var(--line-hover);border-radius:14px;background:var(--fold-bg);margin:0 0 1.1em}
