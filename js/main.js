@@ -14,6 +14,24 @@
 
   const byId = Object.fromEntries(WORKS.map(w => [w.id, w]));
 
+  /* ---------- Theme ---------- */
+  const root = document.documentElement, themeBtn = $('#themeBtn');
+  const setTheme = t => {
+    root.dataset.theme = t;
+    themeBtn.setAttribute('aria-label', t === 'light' ? 'ダークモードに切り替え' : 'ライトモードに切り替え');
+    themeBtn.title = themeBtn.getAttribute('aria-label');
+  };
+  setTheme(root.dataset.theme);
+  themeBtn.addEventListener('click', () => {
+    const t = root.dataset.theme === 'light' ? 'dark' : 'light';
+    setTheme(t);
+    try { localStorage.setItem('theme', t); } catch (_) {}
+  });
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
+    let saved; try { saved = localStorage.getItem('theme'); } catch (_) {}
+    if (!saved) setTheme(e.matches ? 'light' : 'dark');
+  });
+
   /* ---------- Splash ---------- */
   const splash = $('#splash');
   const endSplash = () => { splash.classList.add('done'); document.body.classList.remove('locked'); };
