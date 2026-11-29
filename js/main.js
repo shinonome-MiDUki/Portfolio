@@ -27,10 +27,6 @@
     setTheme(t);
     try { localStorage.setItem('theme', t); } catch (_) {}
   });
-  matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
-    let saved; try { saved = localStorage.getItem('theme'); } catch (_) {}
-    if (!saved) setTheme(e.matches ? 'light' : 'dark');
-  });
 
   /* ---------- Splash ---------- */
   const splash = $('#splash');

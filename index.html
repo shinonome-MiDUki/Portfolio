@@ -6,10 +6,10 @@
 <title>MiDUki Portfolio｜ヨウ ブライアン</title>
 <meta name="description" content="ヨウ ブライアン（MiDUki）のポートフォリオ。CG制作・パイプライン・ツール開発。">
 <script>
-  /* 描画前にテーマを決める：保存した選択 → なければ OS の設定 */
+  /* 描画前にテーマを決める：保存した選択 → なければダーク */
   (() => {
     let t; try { t = localStorage.getItem('theme'); } catch (_) {}
-    document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    document.documentElement.dataset.theme = t || 'dark';
   })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">

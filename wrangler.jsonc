@@ -1,9 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "portfolio",
+  "main": "worker.js",
   "compatibility_date": "2026-11-29",
-  "assets": { "directory": "./" },
+  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/"] },
   "routes": [
-    { "pattern": "portfolio.miduki.design", "custom_domain": true }
+    { "pattern": "portfolio.miduki.design", "custom_domain": true },
+    { "pattern": "teleport.miduki.design", "custom_domain": true }
   ]
 }

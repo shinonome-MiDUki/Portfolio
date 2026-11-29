@@ -358,8 +358,8 @@ details.more:not([open]):is(:hover,:focus-within){border-color:var(--line-hover)
 .splash-realname{font-size:clamp(14px,2vw,18px);color:var(--muted);letter-spacing:.12em;margin-top:-10px;opacity:0;animation:ipaIn .9s 1s var(--ease) forwards}
 @keyframes ipaIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .brand{display:inline-flex;align-items:baseline}
-.brand-ipa{font-weight:400;font-size:13px;letter-spacing:.06em;color:var(--ink-2);margin-left:10px}
-@media(max-width:600px){.brand{flex-direction:column;align-items:flex-start;line-height:1.15}.brand-ipa{font-size:10px;margin:3px 0 0;letter-spacing:.02em}}
+.brand-ipa{font-weight:600;font-size:inherit;letter-spacing:.06em;color:inherit;margin-left:.2em}
+@media(max-width:760px){.brand small{display:none}.brand{flex-direction:column;align-items:flex-start;line-height:1.15}.brand-ipa{margin:2px 0 0;letter-spacing:.02em}}
 
 /* ---------- Theme toggle ---------- */
 .theme-btn{width:34px;height:34px;padding:0;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink-2);display:grid;place-items:center;cursor:pointer;align-self:center}
@@ -371,5 +371,5 @@ details.more:not([open]):is(:hover,:focus-within){border-color:var(--line-hover)
 :root[data-theme="light"] :is(.skill-card,.d-meta-bar,.d-body) :is(img[src$="skill-unity.png"],img[src$="skill-unreal-engine.png"]){filter:invert(1)}
 /* 明るい背景では濃い文字が暗い画像に重ならないよう、カードのぼかしを長くする */
 @media(min-width:641px){:root[data-theme="light"] .work-card .bg{-webkit-mask-image:linear-gradient(90deg,transparent 12%,#000 72%);mask-image:linear-gradient(90deg,transparent 12%,#000 72%)}}
-@media(max-width:440px){.nav{gap:4px}.nav a{padding:6px 7px;letter-spacing:.02em}.theme-btn{width:28px;height:28px}}
-@media(max-width:380px){.wrap.header-inner{padding:0 12px;gap:8px}.brand{font-size:15px;letter-spacing:.08em}.nav{gap:3px}.nav a{padding:6px 5px;font-size:10px;letter-spacing:0}}
+@media(max-width:490px){.wrap.header-inner{gap:8px}.nav{gap:3px}.nav a{padding:6px 7px;letter-spacing:.02em}.theme-btn{width:28px;height:28px}}
+@media(max-width:400px){.wrap.header-inner{padding:0 12px;gap:8px}.brand{font-size:15px;letter-spacing:.08em}.nav{gap:2px}.nav a{padding:6px 5px;font-size:10px;letter-spacing:0}}

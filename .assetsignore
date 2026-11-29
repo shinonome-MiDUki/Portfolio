@@ -10,3 +10,4 @@ wrangler.jsonc
 **/.DS_Store
 .env*
 .dev.vars*
+worker.js
