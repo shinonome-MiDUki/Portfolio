@@ -350,7 +350,7 @@ ${panel('工夫点', `<p>プラグイン優先の設計のため、「プログ�
 /* ---------- ShellArc（Markdown） ---------- */
 WORKS.push({
   id: 'shellarc', title: 'ShellArc', tagline: 'セルアニメの制作パイプラインを支える',
-  tags: ['パイプライン', 'ツール開発'], cover: 'shellarc_dc.jpg', hero: 'shellarc_desktop.jpg', tools: ['python', 'git', 'blender'],
+  tags: ['パイプライン', 'ツール開発'], cover: 'shellarc_structure.jpg', hero: 'shellarc_structure.jpg', tools: ['python', 'git', 'blender'],
   meta: [['担当箇所', '基盤コードの全部（PyCon JP 2026 を経て外部プルリクエストを受け付けはじめ、プルリクエストのレビューワーも担当しています）']],
   body: `
 ${links([['リポジトリ', 'https://github.com/QU-miteiken-shelltech/Shell_Arc/tree/shellarc_2026', 'ShellArc'], ['ドキュメント', 'https://github.com/QU-miteiken-shelltech/Shell_Arc/blob/main/README_jpn.md', 'ShellArc Docs'], ['Discord ボットコマンドリファレンス', 'https://qu-miteiken-shelltech.github.io/Shell_Arc/#errcode', 'ShellArc Discord']])}
