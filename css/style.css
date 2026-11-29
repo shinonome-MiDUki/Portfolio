@@ -193,6 +193,9 @@ body.detail-mode #detail{display:block}
 .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin:1.4em 0}
 .row.rev>:first-child{order:2}
 .row.narrow{grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr)}
+.stack{display:grid;gap:12px}
+.stack .fig{margin:0}
+.stack .fig img{aspect-ratio:2/1;object-fit:cover}
 @media(max-width:760px){.row,.row.narrow{grid-template-columns:1fr}.row.rev>:first-child{order:0}}
 figure{margin:0 0 1.2em}
 .fig img{width:100%;height:auto;border-radius:var(--r-img);border:1px solid var(--line);background:var(--surface);cursor:zoom-in}
