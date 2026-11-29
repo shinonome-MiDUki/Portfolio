@@ -9,7 +9,7 @@ WORKS.push({
   tools: ['maya', 'blender', 'houdini', 'nuke', 'painter', 'designer'],
   meta: [['制作期間', '5ヶ月'], ['役職', 'パイプラインTD\nFX TA\nCG監督']],
   body: `
-${grid(['mizumaru-05.webp', 'mizumaru-03.webp', 'mizumaru-04.webp', 'mizumaru-02.jpg', 'mizumaru-01.webp', 'mizumaru-07.webp'], 3, true)}
+${grid(['mizumaru-05.webp', 'mizumaru-03.webp', 'mizumaru-04.webp', 'mizumaru-02.jpg', 'mizumaru-01.jpg', 'mizumaru-06.webp'], 3, true)}
 <p class="lead">芸工祭企画「未定研」で制作した作品で、CG監督、TDとしてパイプライン構築、プロシージャル生成とシェーダー構築を担当しました。</p>
 <p>100人以上が所属している規模の団体で、作品も20分以上・275カットに及ぶ長い作品のため、リスニング・フィードバック対応のイテレーション速度を上げ、限られた時間とリソースで最大限のクオリティを出すアプローチが非常に重要でした。</p>
 
