@@ -189,6 +189,104 @@ ${fold('関連コードスニペット（add_to_variable関数より抜粋）', 
 ${fold('関連コードスニペット（set_iteration関数より）', code('set_iteration', ASR_CODE.iter))}
 `});
 
+/* ---------- Mayaミニツール（PDF） ---------- */
+const HOTKEY_CODE = {
+create: String.raw`
+list = cmds.ls(selection=True)
+if list:
+    translate = cmds.xform(list[0], query=True, translation=True, worldSpace=True) #選択したオブジェクトのワールド座標を取得
+    cmds.polyCube() #ポリゴンキューブを作成
+    cmds.move(translate[0], translate[1], translate[2]) #キューブを選択したオブジェクトの位置に移動
+    cmds.scale(3, 3, 3, absolute = True) #キューブを3倍に拡大
+else:
+    print("no selection")
+    pass`,
+camera: String.raw`
+def camera_selection():
+    current_state = cmds.selectPref(query=True, useDepth=True) #現在の選択設定(camera-based selection)を取得
+    new_state = not current_state #設定を反転
+    cmds.selectPref(useDepth=new_state) #新しい設定を適用
+
+camera_selection()`,
+center: String.raw`
+def move_to_center():
+    try:
+        vtxs = cmds.ls(selection=True, flatten=True) #三点を選択
+        pos_1 = cmds.xform(vtxs[0], query=True, translation=True, worldSpace=True) #一番目の頂点のワールド座標を取得
+        pos_2 = cmds.xform(vtxs[1], query=True, translation=True, worldSpace=True) #二番目の頂点のワールド座標を取得
+
+        new_x = (pos_1[0] + pos_2[0]) / 2
+        new_y = (pos_1[1] + pos_2[1]) / 2
+        new_z = (pos_1[2] + pos_2[2]) / 2 #二点の中間座標を計算
+
+        target_mesh = vtxs[-1].split(".vtx")[0] #三点目が従属するメッシュを取得
+        cmds.select(target_mesh) #メッシュを選択
+        cmds.move(new_x, new_y, new_z) #メッシュを中間座標に移動
+        return
+    except:
+        print("error: please select two vertices and one mesh (or a vertex of the mesh)")
+        return
+
+move_to_center()`,
+uv: String.raw`
+def createuv(camera_name=None):
+    objs = cmds.ls(selection=True) #選択オブジェクトを取得
+
+    if not objs:
+        print("no object selected") #エラー
+        return
+
+    have_uv = False
+    for obj in objs:
+        uv = cmds.polyUVSet(obj, query=True, allUVSets=True) #UVセットを取得
+        if uv:
+            cmds.delete(obj, ch=True) #UVセットが存在する場合、履歴を削除
+            have_uv = True
+
+    camera_active = mel.eval(f'lookThru -q "{cmds.getPanel(withFocus=True)}";') #アクティブカメラ取得
+    cmds.polyProjection(objs, type='planar', ch=False, mapDirection='camera', camera=camera_active) #カメラ投影でUV生成
+    cmds.polyNormalizeUV(objs, normalizeType=0) #UV正規化
+    print("UV generated")
+
+createuv()`
+};
+WORKS.push({
+  id: 'mayatools', title: 'Mayaミニツール', tagline: 'ストレスフリーな創作日常を',
+  tags: ['ツール開発'], cover: null, hero: null,
+  tools: ['maya', 'python', 'qt'],
+  meta: [['使用ライブラリ', 'maya.cmds\nmaya.mel\nPySide6']],
+  body: `
+<h2>ホットキースクリプト</h2>
+<h3>開発動機</h3>
+<p>Mayaでは、日常的に多くの繰り返し作業が行われています。作業自体は極めて複雑なものでなくても、何度も繰り返さなければストレスになることもあります。そのため、Mayaのホットキー設定向けのスクリプトを多数開発しており、通常、エディタで調整しなければならない一連の操作を、ホットキー一つでできるようにしています。ここで、これまで開発してきたホットキー用スクリプトの中から、もっとも汎用性が高く、実際使用頻度も高い四つを紹介したいと思います。</p>
+
+<h3>現在位置でのメッシュ作成</h3>
+<p>Mayaの標準では、新規メッシュは原点で作成されますが、大規模なシーンをモデリングする際、毎回原点から今作業している箇所にメッシュを移動させなければならず、手間がかかります。そのため、現在選択しているオブジェクト（メッシュ、頂点、エッジ、面など座標情報を持つものならなんでも良い）の座標にメッシュを新規作成するスクリプトを作成し、ホットキーに割り当てました（Ctrl+Alt+1=キューブ、Ctrl+Alt+2=球体、Ctrl+Alt+3=円柱、Ctrl+Alt+4=平面、のように設定しています）</p>
+${fold('ソースコード', code('現在位置でのメッシュ作成', HOTKEY_CODE.create))}
+
+<h3>Camera-based selectionの反転</h3>
+<p>CG作業する際、背面を選択するか否かの設定、つまりCamera-based selection設定の切り替えが頻繁に行われています。そのため、毎回UIから「Tool Settings→Camera-based selection」のようにクリックしなくても切り替えられるように、スクリプトを作成し、F1キーに割り当てました。</p>
+${fold('ソースコード', code('camera_selection', HOTKEY_CODE.camera))}
+
+<h3>中間点に移動</h3>
+<p>モデリングするとき、あるメッシュを二つのオブジェクトの真ん中に配置することが多いですが、標準機能ではなかなか正確にできません（スナップ機能では「何もない所」にスナップできない）。そのため、三つの頂点を選択したら、三つ目に選択した頂点が属しているメッシュを、一つ目と二つ目の頂点の真ん中に移動するスクリプトを作成し、Ctrl+Uに割り当てました。</p>
+${fold('ソースコード', code('move_to_center', HOTKEY_CODE.center))}
+<p>ユーザ体験への工夫点としては：</p>
+<ul>
+<li>メッシュではなく頂点を選択の対象にしていますので、巨大な物体にも対応可能です</li>
+<li>最後の移動対象については、メッシュそのものではなくメッシュの任意頂点を選択できるようにしていますので、メッシュを選択するためにObject Modeに切り替えなくても良いです（もちろんメッシュを選択しても正常に動作します）</li>
+<li>プログラム上では、「一番目・二番目・三番目の頂点」ではなく、「一番目・二番目・最後の頂点」を対象にしており、過剰な選択によるエラーのリスクを抑えています</li>
+</ul>
+
+<h3>Camera-based UV作成</h3>
+<p>UV展開する際、「デフォルトでついてくるUVを削除→カメラベースUV作成→UV展開」という作業が頻繁に行われていますので、これらの動作を集約したホットキーを作成しました。</p>
+${fold('ソースコード', code('createuv', HOTKEY_CODE.uv))}
+<p class="note">※このスクリプトは生成AI（Gemini 2）を活用し、わずか10分で作成しました。CG制作でかなり悩まされている部分ですので、素早く有効なスクリプトを作成してくれる生成AIに作業効率化のポテンシャルをすごく感じました。前述のMaya AutoScriptingRecorderに生成AIの技術を組み込んだら、より実用的なツールになるのではないか、という発想にも至りました。</p>
+
+<h2>Unit Modelling Toolkits</h2>
+<div class="keep">${row(`<p>標準のコピー機能は直近のコピーしか保存できない問題を解決するために開発したものであり、<strong>同時に複数の選択を保存</strong>し、いつでも呼び出せるMayaツールです。</p>`, fig('pdf/maya-copytool.jpg', '', 'Unit Modelling Toolkits の画面'))}</div>
+`});
+
 /* ---------- Oxoria（Markdown） ---------- */
 WORKS.push({
   id: 'oxoria', title: 'Oxoria', tagline: 'クリエーターのためのリファレンスコレクションツール',
