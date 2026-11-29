@@ -2,28 +2,16 @@
    開発系の作品（PDF ポートフォリオ ＋ Markdown）
    ========================================================= */
 
-/* ---------- 制作効率化・プログラミング・ゲーム開発（PDF） ---------- */
+/* ---------- ゲーム開発（PDF） ---------- */
 WORKS.push({
-  id: 'programming', title: '制作効率化・プログラミング・ゲーム開発', tagline: 'プログラミングを制作に活かして',
-  tags: ['ツール開発', 'パイプライン', 'ゲーム'], cover: 'programming-07.webp', hero: 'oxoria_ui.jpg',
-  tools: ['python', 'qt', 'csharp', 'unity'],
+  id: 'programming', title: 'ゲーム開発', tagline: 'プログラミングを制作に活かして',
+  tags: ['ゲーム'], cover: 'programming-07.webp', hero: 'programming-07.webp',
+  tools: ['csharp', 'unity'],
   meta: [],
   body: `
-<p class="lead">CG制作だけでなく、制作効率化やマルチメディア対応を目指して、プログラミングにも力を入れております。特に <strong>パイプライン効率化ツール、Maya や Blender などのDCCツールのプラグイン・アドオン開発、または PySide を用いた GUI アプリ開発を中心</strong> に取り組んできました。</p>
 ${links([['GitHub リンク', 'https://github.com/shinonome-MiDUki']])}
 
-<h3>1. パイプラインデザイン</h3>
-${row(`<p>自主制作アニメーション企画九州大学芸術工学部未定研に所属しており、パイプラインシステムShellArc の開発と保守を担当しています。</p><p>Python を用いて、Discord, Cloudflare, Notion, Google Sheet を連携し、クリエーターがDiscord から簡単に作画素材のやり取りと管理ができるシステムを作りました。また Blender Python APIを用いて、Blenderから直接3Dアセットが提出できるアドオンを開発しました。</p><p>リポジトリ：<a href="https://github.com/shinonome-MiDUki/Shell_Arc" target="_blank" rel="noopener">https://github.com/shinonome-MiDUki/Shell_Arc</a></p><div class="links">${workLink('shellarc', 'ShellArc の詳細')}</div>`, grid(['shellarc_dc.jpg', 'shellarc_blender.jpg'], 2))}
-
-<h3>2. Maya スクリプト・プラグイン</h3>
-${row(`<p>標準のコピー機能は直近のコピーしか保存できない問題を解決するために開発したものであり、同時に複数の選択を保存し、いつでも呼び出せるMayaツールです。</p>`, fig('pdf/maya-copytool.jpg'), 'narrow')}
-${row(fig('maya-autoscriptingrecorder-01.webp'), `<p>Photoshopのアクション記録機能から得た発想であり、Mayaでの動作をキャプチャーし、手順のシーケンスのスクリプトを自動で生成し、ツール化することができるMayaツールです。反復作業の自動化を目的とした開発です。</p><div class="links">${workLink('asr', 'Maya AutoScriptingRecorder の詳細')}</div>`)}
-
-<h3>3. スタンドアロンアプリケーション</h3>
-${row(`<p>PureRefが「拡張性・カスタム性がない」、「ライブラリ化する機能がない」という問題を解決すべく、PySide6 を用いて独自で開発リファレンスツールです。ユーザーカスタム化を可能にするPythonスクリプティングシステムと自分のリファレンスライブラリから素早くほしい画像を検索できるセマンティック検索エンジンも実装しています。</p><div class="links">${workLink('oxoria', 'Oxoria の詳細')}</div>`, fig('oxoria_ui.jpg'))}
-${row(fig('shell_delta_ui.jpg'), `<p>Adobe AE のコマ打ち機能の不足点を補完する、そしてAEを持っていない部員でもコマ編集作業に参加してもらえるために、独自で開発したコマ打ち特化のアプリケーションです。OpenGLを用いて高速な描画と簡易エクスプレッションシステム、そしてコンテキストスイッチ回数削減などの最適化工夫も実装されており、実用的なアプリケーションを目指して開発した。</p><div class="links">${workLink('jekyll', 'Shell Jekyll Editor の詳細')}</div>`)}
-
-<h3>4. ゲームソフト</h3>
+<h3>ゲームソフト</h3>
 <h4>Rainbow Soundrop</h4>
 ${row(`<p>学内ゲームジャムで三日間で開発した、「声」で操作するゲームです。</p><p><strong>担当</strong>：リアルタイム音声解析と一部UIプログラミング</p><p><strong>工夫点</strong>：パフォーマンスを損なわずにリアルタイムでフーリエ解析を行うために、フーリエ解析自体をRust言語で実装し、Cargoでdll化してUnity C#からPInvoke経由で呼び出しています</p>`, fig('programming-07.webp'))}
 <h4>みむかゥわUNU</h4>
