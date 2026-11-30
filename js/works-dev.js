@@ -423,13 +423,13 @@ ${row(`<h4 style="margin-top:0">2. コマンド生成</h4><p>複雑なSAPYCコ�
 <p>また、外部からの AI エージェントによるプルリクエストも現れたため、プロジェクトの設計思想を固め、生成AI対応も急いでいます。</p>
 `});
 
-/* ---------- Shell Jekyll Editor（Markdown） ---------- */
+/* ----------  Editor（Markdown） ---------- */
 WORKS.push({
-  id: 'jekyll', title: 'Shell Jekyll Editor', tagline: 'アニメコマ打ちとタイムライン操作に特化したツール',
+  id: 'jekyll', title: ' Editor', tagline: 'アニメコマ打ちとタイムライン操作に特化したツール',
   tags: ['ツール開発'], cover: 'shell_jekyll_newui.jpg', hero: 'shell_jekyll_newui.jpg', tools: [],
   meta: [],
   body: `
-${links([['リポジトリ', 'https://github.com/QU-miteiken-shelltech/Shell_Jekyll', 'Shell Jekyll'], ['ドキュメント', 'https://github.com/QU-miteiken-shelltech/Shell_Jekyll/blob/main/manual.md', 'Shell Jekyll Docs']])}
+${links([['リポジトリ', 'https://github.com/QU-miteiken-shelltech/Shell_Jekyll', ''], ['ドキュメント', 'https://github.com/QU-miteiken-shelltech/Shell_Jekyll/blob/main/manual.md', ' Docs']])}
 <p class="lead">既存の After Effects などでは実現しにくい、あるいは手間がかかる<strong>柔軟なコマ打ちと複雑なタイムリマッピングに特化した</strong>、ShellTech 内製のセルアニメーションタイムライン編集ソフトです。</p>
 <p>PySide6（GUIフレームワーク）とOpenGLをベースとしたソフトウェアです。</p>
 
