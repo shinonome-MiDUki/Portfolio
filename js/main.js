@@ -205,8 +205,28 @@
   };
 
   /* ---------- Router（#work-xxx で詳細ページ） ---------- */
+  /* 一覧を離れる時の位置を覚え、詳細から戻る時に復元する（再読み込みに備えて sessionStorage） */
+  const inDetail = () => document.body.classList.contains('detail-mode');
+  const isWork = h => h.startsWith('#work-') && !!byId[h.slice(6)];
+  let toSection = false; // 詳細ページ内のメニューを押した時は、復元せずそのセクションへ
+  // popstate はリンクでも「戻る/進む」でも、画面が切り替わる前に発生する
+  addEventListener('popstate', () => {
+    if (!inDetail() && isWork(location.hash)) {
+      try { sessionStorage.setItem('listY', scrollY); } catch (_) {}
+    }
+  });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || !inDetail() || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const h = a.getAttribute('href');
+    toSection = !isWork(h) && !a.classList.contains('d-back');
+  });
+  const savedY = () => { try { return sessionStorage.getItem('listY'); } catch (_) { return null; } };
+
   const route = () => {
     const h = location.hash.slice(1);
+    // 詳細ページの履歴ではブラウザ自身の位置復元を止める（「進む」で保存前に位置が変わるのを防ぐ）
+    history.scrollRestoration = isWork(location.hash) ? 'manual' : 'auto';
     if (h.startsWith('work-') && byId[h.slice(5)]) {
       renderDetail(byId[h.slice(5)]);
       document.body.classList.add('detail-mode');
@@ -214,10 +234,14 @@
       scrollTo({ top: 0, behavior: 'instant' });
       observeReveal();
     } else {
-      const wasDetail = document.body.classList.contains('detail-mode');
+      const wasDetail = inDetail();
+      const y = wasDetail && !toSection ? savedY() : null;
+      toSection = false;
       document.body.classList.remove('detail-mode');
       document.title = 'MiDUki Portfolio｜ヨウ ブライアン';
-      if (wasDetail || h) {
+      if (y !== null) {
+        requestAnimationFrame(() => scrollTo({ top: +y, behavior: 'instant' }));
+      } else if (wasDetail || h) {
         const el = document.getElementById(h || 'top');
         requestAnimationFrame(() => el ? el.scrollIntoView({ behavior: wasDetail || reduce ? 'instant' : 'smooth' }) : scrollTo(0, 0));
       }
