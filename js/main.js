@@ -7,8 +7,8 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* 作品一覧と PREV / NEXT の並び順（ここにない作品は末尾） */
-  const ORDER = ['mizumaru', 'shellarc', 'oxoria', 'aka', 'soukyu', 'asr', 'jekyll', 'mayatools',
-    'fumikiri', 'yoake', 'psychederhythm', 'nudec', 'programming', 'speed'];
+  const ORDER = ['mizumaru', 'shellarc', 'oxoria', 'aka', 'asr', 'jekyll', 'nudec', 'soukyu',
+    'yoake', 'fumikiri', 'psychederhythm', 'mayatools', 'programming', 'speed'];
   const rank = w => (ORDER.indexOf(w.id) + 1) || ORDER.length + 1;
   WORKS.sort((a, b) => rank(a) - rank(b));
 
