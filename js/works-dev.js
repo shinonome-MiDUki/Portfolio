@@ -15,7 +15,7 @@ ${links([['GitHub リンク', 'https://github.com/shinonome-MiDUki']])}
 <h4>Rainbow Soundrop</h4>
 ${row(`<p>学内ゲームジャムで三日間で開発した、「声」で操作するゲームです。</p><p><strong>担当</strong>：リアルタイム音声解析と一部UIプログラミング</p><p><strong>工夫点</strong>：パフォーマンスを損なわずにリアルタイムでフーリエ解析を行うために、フーリエ解析自体をRust言語で実装し、Cargoでdll化してUnity C#からPInvoke経由で呼び出しています</p>`, fig('programming-07.webp'))}
 <h4>みむかゥわUNU</h4>
-${row(`<p>今年前半ネットで流行っていたボカロイド曲「みむかゥわナイストライ」をベースにした、個人制作の二次創作ゲームです。「初音ミク」とウノ対戦できます。</p>`, fig('programming-08.webp'))}
+${row(`<p>今年前半ネットで流行っていたボカロイド曲「みむかゥわナイストライ」をベースにした、個人制作の二次創作ゲームです。「初音ミク」とウノ対戦できます。</p>`, fig('programming-08.webp'), 'rev')}
 <hr class="sep" style="margin:2em 0">
 ${row(`<p>学内ゲームジャムで三日間で開発した、「因習村の祠を破壊して、お墓を掃除して脱出しよう」というコンセプトのリズムゲームです。</p><p><strong>担当</strong>：プログラミング全て</p><p><strong>工夫点</strong>：リズムゲームにおいて画面と音声の同期とフレーム最適化が極めて重要であり、時間計算と毎フレームのヒット条件判定の最適化を意識しました。</p>`, fig('programming-09.webp'))}
 `});
@@ -423,19 +423,19 @@ ${row(`<h4 style="margin-top:0">2. コマンド生成</h4><p>複雑なSAPYCコ�
 <p>また、外部からの AI エージェントによるプルリクエストも現れたため、プロジェクトの設計思想を固め、生成AI対応も急いでいます。</p>
 `});
 
-/* ----------  Editor（Markdown） ---------- */
+/* ---------- Shell Jekyll Editor（Markdown） ---------- */
 WORKS.push({
-  id: 'jekyll', title: ' Editor', tagline: 'アニメコマ打ちとタイムライン操作に特化したツール',
+  id: 'jekyll', title: 'Shell Jekyll Editor', tagline: 'アニメコマ打ちとタイムライン操作に特化したツール',
   tags: ['ツール開発'], cover: 'shell_jekyll_newui.jpg', hero: 'shell_jekyll_newui.jpg', tools: [],
   meta: [],
   body: `
-${links([['リポジトリ', 'https://github.com/QU-miteiken-shelltech/Shell_Jekyll', ''], ['ドキュメント', 'https://github.com/QU-miteiken-shelltech/Shell_Jekyll/blob/main/manual.md', ' Docs']])}
+${links([['リポジトリ', 'https://github.com/QU-miteiken-shelltech/Shell_Jekyll', 'Shell Jekyll'], ['ドキュメント', 'https://github.com/QU-miteiken-shelltech/Shell_Jekyll/blob/main/manual.md', 'Shell Jekyll Docs']])}
 <p class="lead">既存の After Effects などでは実現しにくい、あるいは手間がかかる<strong>柔軟なコマ打ちと複雑なタイムリマッピングに特化した</strong>、ShellTech 内製のセルアニメーションタイムライン編集ソフトです。</p>
 <p>PySide6（GUIフレームワーク）とOpenGLをベースとしたソフトウェアです。</p>
 
 <h3>UI紹介</h3>
 ${fig('shell_jekyll_newui.jpg', '', 'Shell_Jekyll_UI')}
-<ol>
+<ol class="keep">
 <li>インポートボタン</li>
 <li>メイン映像ウィンドウ</li>
 <li>リファレンス映像（Vコンなど）ウィンドウ</li>

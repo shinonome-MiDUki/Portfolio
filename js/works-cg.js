@@ -9,7 +9,7 @@ WORKS.push({
   tools: ['maya', 'blender', 'houdini', 'nuke', 'painter', 'designer'],
   meta: [['制作期間', '5ヶ月'], ['役職', 'パイプラインTD\nFX TA\nCG監督']],
   body: `
-${grid(['mizumaru-05.webp', 'mizumaru-03.webp', 'mizumaru-04.webp', 'mizumaru-02.jpg', 'mizumaru-01.jpg', 'mizumaru-06.webp'], 3, true)}
+${grid(['mizumaru-05.gif', 'mizumaru-03.webp', 'mizumaru-04.gif', 'mizumaru-02.jpg', 'mizumaru-01.jpg', 'mizumaru-06.webp'], 3, true)}
 <p class="lead">芸工祭企画「未定研」で制作した作品で、CG監督、TDとしてパイプライン構築、プロシージャル生成とシェーダー構築を担当しました。</p>
 <p>100人以上が所属している規模の団体で、作品も20分以上・275カットに及ぶ長い作品のため、リスニング・フィードバック対応のイテレーション速度を上げ、限られた時間とリソースで最大限のクオリティを出すアプローチが非常に重要でした。</p>
 
@@ -39,11 +39,11 @@ ${panel('', `<h4>ShellTech</h4><ul>
 <h3>作品に合う「水の表現」</h3>
 <p>本作品の世界は「水門」を中心とする町「アーチ」であり、「水」自体が非常に重要なキーオブジェクトとして機能しており、洪水、泡、水中、川、濁り水、吸い込みなど、多様な水の形態や運動が登場します。これらを「水辺のマールの世界観に合う形で」、そして「2D手書きアニメーションに馴染ませやすい形で」CGで表現することが重要な課題となりました。</p>
 <p>そこで採用したアプローチは「Houdiniを用いた水のシミュレーション」と「Blenderを用いたシェーダーとライティング調整」。選定理由はHoudiniの柔軟かつ高精度・効率的な物理シミュレーション能力、そしてBlenderの調整イテレーションの速さと部内のユーザー人口の多さです。</p>
-${row(`<div class="stack">${fig('mizumaru-08.png')}${fig('mizumaru-09.png')}</div>`, `<p>水のシミュレーションで使用されたノードグラフ（カットごとに調整はあるが、基本同じ流れで実現できています）</p><p>紫色は衝突対象の定義で、黄色は静止的な水の初期状態定義で、ピンクは流れ出る水の初期状態定義で、緑色はシミュレーションとその後にメッシュ化処理になっています。</p>`, 'narrow')}
+${row(`<div class="stack">${fig('mizumaru-08.png')}${fig('mizumaru-09.png')}</div>`, `<p>水のシミュレーションで使用されたノードグラフ（カットごとに調整はあるが、基本同じ流れで実現できています）</p><p>紫色は衝突対象の定義で、黄色は静止的な水の初期状態定義で、ピンクは流れ出る水の初期状態定義で、緑色はシミュレーションとその後にメッシュ化処理になっています。</p>${fig('mizumaru-04.gif')}`)}
 <p>Houdiniでシミュレーションし直さずに、Blenderで監督と対話しながら、または次の工程の担当者が柔軟にリアルタイムで調整できるように、HoudiniでのAttribute付与を工夫した。今回の制作で最も重要となったのはVorticityとVelocityであり、これをUSDファイルに書き込み、Blenderで読み込むことによって、Blenderのシェーダーエディタやジオメトリノードを使ってさまざまな調整とルックデヴが可能となりました</p>
-${row(`<p>一例として、水が障害物に当たるたび発生する泡は、BlenderジオメトリノードとHoudini側で用意されたvorticity attributeによって実現された（vorticity、velocity、またはその両方で制御する試行も行われたが、物理的な衝撃の強さより、水の渦度と激しさの具現化としての説得力という観点からvorticityのアプローチを採用しました）。Houdini側からwhitewater solverで泡も物理シミュレーションで作る試みもあったが、アニメらしいデフォルメな表現に合わなかった、かつ計算時間も不必要に増大するため、Blenderで作るアプローチに着地しました。</p>`, fig('mizumaru-10.webp'))}
+${row(`<p>一例として、水が障害物に当たるたび発生する泡は、BlenderジオメトリノードとHoudini側で用意されたvorticity attributeによって実現された（vorticity、velocity、またはその両方で制御する試行も行われたが、物理的な衝撃の強さより、水の渦度と激しさの具現化としての説得力という観点からvorticityのアプローチを採用しました）。Houdini側からwhitewater solverで泡も物理シミュレーションで作る試みもあったが、アニメらしいデフォルメな表現に合わなかった、かつ計算時間も不必要に増大するため、Blenderで作るアプローチに着地しました。</p>`, `<div class="stack">${fig('mizumaru-10.webp')}${fig('mizumaru-flood.gif')}</div>`)}
 ${row(fig('mizumaru-11.png'), `<p>Houdiniの強力なプログラミング環境VEXも積極的に活用しました。</p><p>水の吸い込み表現は、VEXで実装された独自の簡易ソルバーで実現しました。</p>`)}
-${row(`<p>水泡の表現は、VDBフィールドで泡の分裂を実現し、mountainノードで不規則なゆれを再現しました。さらにVEXで独自のSolverノードを実装し、アルキメデス原理をベースに、物理的説得力とアニメ的表現を兼ね合わせた浮力計算と水中抵抗計算を実現しました</p>`, grid(['mizumaru-13.png', 'mizumaru-12.jpg'], 2))}
+${row(`<p>水泡の表現は、VDBフィールドで泡の分裂を実現し、mountainノードで不規則なゆれを再現しました。さらにVEXで独自のSolverノードを実装し、アルキメデス原理をベースに、物理的説得力とアニメ的表現を兼ね合わせた浮力計算と水中抵抗計算を実現しました</p>${fig('mizumaru-13.png')}`, grid(['mizumaru-bubbles.gif', 'mizumaru-12.jpg'], 2))}
 
 <h3>物量で説得力を出す町</h3>
 <p>本作品では、町の「アーチ」が遠景、中景で映されるシーンが多くあります。それらを一貫性のある空間にするために、CG背景が使われた。しかし、仕様が出され、着手してから上映までわずか１週間しかなく、１週間でバリエーションのある百近くの建物を制作するのは不可能でした。そこで、Houdiniを用いたプロシージャル生成とプロシージャル配置が行われた。</p>
@@ -52,7 +52,7 @@ ${row(`<p>一つ目は分布マップによる配置です。マップのRGBチ�
 ${row(`${fig('mizumaru-16.png')}${fig('mizumaru-17.png')}`, `<p>二つ目は調整できるバリエーションのパラメータを変数として、1~2個のNULLノードに集約することです。これにより、美術チームからフィードバックと要望を受けながら、リアルタイムで配置とモデルを調整するワークフローが非常にスムーズで効率的になり、試行錯誤のコストが下がり、より早く理想のデザインに辿り着くことができました。</p>`)}
 ${row(`<p>三つ目はVEXの細分化とパラメータ化です。柔軟な制御を実現するために、VEXを積極的に使用しました。VEXを使う際は、長大なスクリプトを一個のノードに集約するより、機能で分類し、同じ機能のためのコードを一個のノードとする、という方針を採用しています。そしてコード内の重要変数は、chfやchiなどの関数でパラメータとして公開しています。これにより、コードを理解しなくてもある程度処理のロジックを追え、自力で微調整可能なシステムができました。</p>`, fig('mizumaru-18.png'), 'narrow')}
 <p>アセット制作の面では、「パーツ組み立て」というワークフローを徹底しました。必要な建物を最小単位に細分化してから発注し、それらをHoudiniで組み立てました。今回の場合、一棟の建物は「窓、階段、屋根、屋上、フェンス、壁、柱、柱先端、装飾物」に分けられています。これにより限られた部品で最大限のバリエーションとカスタム処理が行えるようになり、ビルだけでなく、回転と変形のロジックをHoudini側で組むことで一部の塔状建物を同じ部品セットで組み立てることができました。</p>
-${row(fig('mizumaru-19.png'), `<p>← 一般建物の組み立てグラフ<br>（オレンジ＝前処理・緑＝壁・黄色＝柱・赤＝本体組み立て・青＝階段/屋根・紫＝配置のアトリビュートマップの導入）</p><p>配置用グラフからアトリビュートマップの属性を受け取り、それをpointに設定することによって、アトリビュートマップの設定だけで、各建物のランダム幅も連動して細かくコントロールすることができました。</p>`, 'rev narrow')}
+${row(fig('mizumaru-19.png'), `<p>← 一般建物の組み立てグラフ<br>（オレンジ＝前処理・緑＝壁・黄色＝柱・赤＝本体組み立て・青＝階段/屋根・紫＝配置のアトリビュートマップの導入）</p><p>配置用グラフからアトリビュートマップの属性を受け取り、それをpointに設定することによって、アトリビュートマップの設定だけで、各建物のランダム幅も連動して細かくコントロールすることができました。</p><div class="grid c2" style="grid-template-columns:minmax(0,792fr) minmax(0,1677fr)">${fig('mizumaru-35.png')}${fig('mizumaru-36.png')}</div>`, 'rev narrow')}
 
 <h3>大規模地形生成</h3>
 ${row(`<p>本作品の舞台であるアーチは、巨大なクレーター地帯の中にあります。そのため、広大で縦横無尽なクレーター群を表現する必要がありました。本制作ではHoudiniのHeightfieldで実現しています。</p>`, fig('mizumaru-20.webp'))}
@@ -157,7 +157,7 @@ ${row(`<p>タイトル画面の水中インク拡散はHoudini Pyroソルバー�
 </ul>
 <h4>3. アニメーション演出とエラーのコンポジットリカバリ</h4>
 <ul>
-<li><strong>カラスによるシーン遷移・群集増殖</strong> - カラスの前線に沿ったRoto Paintマスクで、夕空から赤空への環境変化を表現。鳥の群れは2D上で複製・スケール blur 調整し、3Dポリゴン増加を回避${ba('aka-34.webp', 'aka-35.webp', '', '')}</li>
+<li><strong>カラスによるシーン遷移・群集増殖</strong> - カラスの前線に沿ったRoto Paintマスクで、夕空から赤空への環境変化を表現。鳥の群れは2D上で複製・スケール blur 調整し、3Dポリゴン増加を回避${ba('aka-35.webp', 'aka-34.webp', '', '')}</li>
 <li><strong>HDR白飛びのリカバリ</strong> - ワールドシェーダーの白飛び発覚時、新しい空で全カットをリレンダリングせず、空が隠れる4フレームの隙に天球をZ軸170度回転し、コンポジットで残りの部分に馴染ませた。これにより、既存カットのライティングを破壊せずに雲の質感を回復</li>
 </ul>
 <hr class="sep">
@@ -248,7 +248,7 @@ ${row(grid(['yoake-ichiba-10.png', 'yoake-ichiba-11.png', 'yoake-ichiba-12.png',
 
 <h3>テクスチャ</h3>
 <p>「レトロ感」の解像度と説得力を高めるため、特にテクスチャにこだわり、アセットの汚れや摩耗、腐食などの劣化を表現しました。単なる劣化でなく、画面の文脈に合う劣化、違和感のない劣化、見え心地の良い劣化とは何かを考えつつ制作に取り組みました。</p>
-${grid(['yoake-ichiba-15.webp', 'yoake-ichiba-17.webp', 'yoake-ichiba-16.webp', 'yoake-ichiba-18.webp', 'yoake-ichiba-19.webp', 'yoake-ichiba-20.webp'], 3)}
+${grid(['yoake-ichiba-15.webp', 'yoake-ichiba-19.webp', 'yoake-ichiba-16.webp', 'yoake-ichiba-18.webp', 'yoake-ichiba-17.webp', 'yoake-ichiba-20.webp'], 3)}
 
 <h3>ライティング</h3>
 ${grid([['yoake-ichiba-21.png', 'ライティング配置'], ['yoake-ichiba-22.webp', 'ホワイトライト']], 2)}
@@ -264,6 +264,7 @@ ${grid([['yoake-ichiba-21.png', 'ライティング配置'], ['yoake-ichiba-22.w
   ${['yoake-ichiba-32.png', 'yoake-ichiba-31.webp', 'yoake-ichiba-33.webp', 'yoake-ichiba-34.webp', 'yoake-ichiba-36.webp', 'yoake-ichiba-35.webp', 'yoake-ichiba-37.webp', 'yoake-ichiba-38.webp']
     .map((f, i) => `<div class="step">${fig(f, '', 'ライティングプロセス ' + (i + 1))}<span class="num">${i + 1}</span></div>`).join('')}
 </div>
+${fig('yoake-ichiba-01.webp', '完成', '夜明け市場 完成画像')}
 
 <h3>レンダリング</h3>
 <p>「記憶や夢の中にありそうな歪んだレトロ世界」のような架空のノスタルジーと夢幻的な空気感を演出するために、Arnoldカメラの魚眼設定で歪みを出し、そしてaiAtmosphericVolumeを用いてフォグ効果を作りました。</p>
@@ -293,8 +294,8 @@ ${fig('psychederhythm-11.png')}
 <p>テクスチャリングはSubstance Painterで行いました。色や材質などはアニメと実物を考察し、両方の特徴をバランスよく取り入れて決定しました。</p>
 ${panel('ここがポイント！！', `<h4 style="margin-top:4px">質感の再現</h4><p>Substance Painterのマスク機能を巧妙に組み合わせることで、質感の再現を試みました</p>
 <div class="grid c2">
-  <div>${grid(['psychederhythm-02.webp', 'psychederhythm-20.jpg'], 2, true)}<p class="note" style="text-align:center;margin:0">↓</p>${fig('psychederhythm-14.webp')}${fig('psychederhythm-15.png', 'ベースカラーを自作し、紋様だけSubstance搭載のテクスチャアセットをマスク(wood_roughレイヤー)として使用しました')}</div>
-  <div>${grid(['psychederhythm-05.jpg', 'psychederhythm-02.webp'], 2, true)}<p class="note" style="text-align:center;margin:0">↓</p>${fig('psychederhythm-16.webp')}${fig('psychederhythm-17.png', 'Cloudフィルレイヤーとコントラストの調整で、色ムラを表現しました')}</div>
+  <div>${fig('psychederhythm-21.jpg')}<p class="note" style="text-align:center;margin:0">↓</p>${fig('psychederhythm-14.webp')}${fig('psychederhythm-15.png', 'ベースカラーを自作し、紋様だけSubstance搭載のテクスチャアセットをマスク(wood_roughレイヤー)として使用しました')}</div>
+  <div>${fig('psychederhythm-22.jpg')}<p class="note" style="text-align:center;margin:0">↓</p>${fig('psychederhythm-16.webp')}${fig('psychederhythm-17.png', 'Cloudフィルレイヤーとコントラストの調整で、色ムラを表現しました')}</div>
 </div>`)}
 `});
 
