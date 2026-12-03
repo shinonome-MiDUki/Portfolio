@@ -6,7 +6,7 @@
 WORKS.push({
   id: 'mizumaru', title: '水辺のマール', tagline: '大規模チーム制作に耐えるアプローチを考えて',
   tags: ['CG映像', 'パイプライン'], cover: 'mizumaru-06.webp', hero: 'mizumaru-06.webp',
-  tools: ['maya', 'blender', 'houdini', 'nuke', 'painter', 'designer'],
+  tools: ['houdini', 'blender', 'maya', 'designer', 'nuke'],
   meta: [['制作期間', '5ヶ月'], ['役職', 'パイプラインTD\nFX TA\nCG監督']],
   body: `
 ${grid(['mizumaru-05.gif', 'mizumaru-03.jpg', 'mizumaru-04.gif', 'mizumaru-02.jpg', 'mizumaru-01.jpg', 'mizumaru-06.webp'], 3, true)}
