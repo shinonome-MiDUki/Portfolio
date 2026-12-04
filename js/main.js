@@ -81,6 +81,22 @@
   };
   const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go(cur + 1), 7000); };
   ind.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; go($$('button', ind).indexOf(b)); auto(); });
+  $('#heroPrev').addEventListener('click', () => { go(cur - 1); auto(); });
+  $('#heroNext').addEventListener('click', () => { go(cur + 1); auto(); });
+  /* スマホ：横にスワイプして前後に移動（縦のスクロールは妨げない） */
+  const hero = $('#top');
+  let sx = null, sy = 0;
+  hero.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) { sx = null; return; }
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true });
+  hero.addEventListener('touchend', e => {
+    if (sx === null) return;
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    sx = null;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    go(cur + (dx < 0 ? 1 : -1)); auto();
+  }, { passive: true });
   paint(0); auto();
 
   /* ---------- Skills ---------- */

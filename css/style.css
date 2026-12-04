@@ -88,6 +88,13 @@ body.locked{overflow:hidden}
 .hero-fade.out{opacity:0;transform:translateY(8px)}
 .btn-ghost{display:inline-flex;align-items:center;gap:10px;padding:11px 24px;border-radius:999px;border:1px solid rgba(255,255,255,.55);color:var(--ink);font-size:14px;letter-spacing:.12em;background:transparent;cursor:pointer;transition:all .3s var(--ease)}
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+/* スライドの前後に移動する左右の矢印 */
+.hero-nav{position:absolute;z-index:3;top:42%;transform:translateY(-50%);width:48px;height:48px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(11,13,18,.35);color:#fff;font-size:30px;line-height:1;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .3s,border-color .3s}
+.hero-nav span{margin-top:-4px}
+.hero-nav:hover,.hero-nav:focus-visible{background:rgba(11,13,18,.6);border-color:var(--accent)}
+.hero-nav.prev{left:clamp(10px,2.5vw,32px)}
+.hero-nav.next{right:clamp(10px,2.5vw,32px)}
+@media(max-width:600px){.hero-nav{width:38px;height:38px;font-size:24px}}
 .indicators{position:absolute;z-index:2;bottom:34px;left:0;right:0;display:flex;gap:8px}
 .indicators button{width:34px;height:14px;padding:0;border:0;background:none;cursor:pointer;display:grid;align-items:center}
 .indicators button::before{content:"";height:2px;border-radius:2px;background:rgba(255,255,255,.25);transition:background .3s}
