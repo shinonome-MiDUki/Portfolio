@@ -12,3 +12,4 @@ wrangler.jsonc
 .dev.vars*
 worker.js
 video/
+movie.mov
