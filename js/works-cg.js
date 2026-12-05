@@ -9,7 +9,7 @@ WORKS.push({
   tools: ['houdini', 'blender', 'maya', 'designer', 'nuke'],
   meta: [['制作期間', '5ヶ月'], ['役職', 'パイプラインTD\nFX TA\nCG監督']],
   body: `
-${grid(['mizumaru-05.gif', 'mizumaru-03.jpg', 'mizumaru-04.gif', 'mizumaru-02.jpg', 'mizumaru-01.jpg', 'mizumaru-06.webp'], 3, true)}
+${grid(['mizumaru-05.gif', 'mizumaru-03.jpg', 'mizumaru-04.gif', 'mizumaru-02.jpg', 'mizumaru-01.gif', 'mizumaru-06.webp'], 3, true)}
 <p class="lead">芸工祭企画「未定研」で制作した作品で、CG監督、TDとしてパイプライン構築、プロシージャル生成とシェーダー構築を担当しました。</p>
 <p>100人以上が所属している規模の団体で、作品も20分以上・275カットに及ぶ長い作品のため、リスニング・フィードバック対応のイテレーション速度を上げ、限られた時間とリソースで最大限のクオリティを出すアプローチが非常に重要でした。</p>
 
@@ -63,7 +63,7 @@ C++バージョンはC++ 20、コンパイラはClang、OSはMacOS Apple Silicon
 まずすること：
 シーンへの理解を確認しますので、まずあなたの理解に基づいてこのシーンの略ずを描きなさい</p>`)}`, `${fig('mizumaru-38.jpg')}${fig('mizumaru-39.gif')}`, 'rev')}
 ${row(fig('mizumaru-11.png'), `<p>Houdiniの強力なプログラミング環境VEXも積極的に活用しました。</p><p>水の吸い込み表現は、VEXで実装された独自の簡易ソルバーで実現しました。</p>`, 'rev')}
-${row(`<p>水泡の表現は、VDBフィールドで泡の分裂を実現し、mountainノードで不規則なゆれを再現しました。さらにVEXで独自のSolverノードを実装し、アルキメデス原理をベースに、物理的説得力とアニメ的表現を兼ね合わせた浮力計算と水中抵抗計算を実現しました</p>${fig('mizumaru-13.png')}`, grid(['mizumaru-bubbles.gif', 'mizumaru-12.jpg'], 2), 'rev')}
+${row(`<p>水泡の表現は、VDBフィールドで泡の分裂を実現し、mountainノードで不規則なゆれを再現しました。さらにVEXで独自のSolverノードを実装し、アルキメデス原理をベースに、物理的説得力とアニメ的表現を兼ね合わせた浮力計算と水中抵抗計算を実現しました</p>${fig('mizumaru-13.png')}`, grid(['mizumaru-43.gif', 'mizumaru-12.jpg'], 2), 'rev')}
 
 <h3>物量で説得力を出す町</h3>
 <p>本作品では、町の「アーチ」が遠景、中景で映されるシーンが多くあります。それらを一貫性のある空間にするために、CG背景が使われた。しかし、仕様が出され、着手してから上映までわずか１週間しかなく、１週間でバリエーションのある百近くの建物を制作するのは不可能でした。そこで、Houdiniを用いたプロシージャル生成とプロシージャル配置が行われた。</p>
@@ -80,12 +80,12 @@ ${row(fig('mizumaru-21.png'), `<p>地形生成に使用したノードグラフ<
 ${row(`<p>大きく浅いクレーター数個と小さいが深めのクレーター多数欲しい、というフィードバックに応じて、二種類の球体を配置し、それぞれに異なるHeightfieldマスクをかけ、最終的にマスクを合体させるアプローチをとりました。</p>`, fig('mizumaru-22.webp'))}
 <p>実際の対話調整の例で、そしてこれらの変更はほぼ最初のノードグラフをベースにしています</p>
 <div class="flow">
-  <div class="step">${fig('mizumaru-23.webp')}</div>
-  <div class="step">${fig('mizumaru-24.webp')}<div class="comment">大地を覆うように 無限にほしい</div></div>
-  <div class="step">${fig('mizumaru-25.webp')}<div class="comment">ある程度規則的のほうがアニメっぽい</div></div>
-  <div class="step">${fig('mizumaru-26.webp')}<div class="comment">密度高すぎると ちょっと気持ち悪い</div></div>
-  <div class="step">${fig('mizumaru-27.webp')}<div class="comment">平面の部分はもっと平面であることを強調したい</div></div>
-  <div class="step">${fig('mizumaru-28.webp')}<div class="comment">重ならないぐらい密度上げて、緩やかに</div></div>
+  <div class="step">${fig('mizumaru-23.webp')}<div class="comment">大地を覆うように 無限にほしい</div></div>
+  <div class="step">${fig('mizumaru-24.webp')}<div class="comment">ある程度規則的のほうがアニメっぽい</div></div>
+  <div class="step">${fig('mizumaru-25.webp')}<div class="comment">密度高すぎると ちょっと気持ち悪い</div></div>
+  <div class="step">${fig('mizumaru-26.webp')}<div class="comment">平面の部分はもっと平面であることを強調したい</div></div>
+  <div class="step">${fig('mizumaru-27.webp')}<div class="comment">重ならないぐらい密度上げて、緩やかに</div></div>
+  <div class="step">${fig('mizumaru-28.webp')}</div>
 </div>
 ${fig('mizumaru-29.webp')}
 

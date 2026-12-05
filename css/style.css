@@ -145,6 +145,13 @@ body.locked{overflow:hidden}
 .filters button{font-size:13px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-2);cursor:pointer;transition:all .3s var(--ease);min-height:38px}
 .filters button:hover{border-color:var(--line-hover)}
 .filters button.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+/* 図の表示切り替え（Overview / Detail など） */
+.view-toggle{margin:1.2em 0}
+.view-toggle .seg{display:inline-flex;gap:4px;padding:4px;margin-bottom:12px;border:1px solid var(--line);border-radius:999px}
+.view-toggle .seg button{font:500 12px/1 var(--mono);letter-spacing:.12em;padding:8px 16px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease)}
+.view-toggle .seg button:hover{color:var(--ink)}
+.view-toggle .seg button.active{background:var(--accent);color:var(--on-accent)}
+.view-toggle .fig{margin:0}
 .works{display:grid;gap:16px}
 .work-card{position:relative;display:block;min-height:200px;border-radius:var(--r-card);overflow:hidden;background:var(--surface);border:1px solid var(--line);color:inherit;transition:border-color .4s var(--ease),opacity .4s}
 .work-card:hover{text-decoration:none;border-color:var(--line-hover)}

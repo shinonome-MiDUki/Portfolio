@@ -358,7 +358,14 @@ ${links([['リポジトリ', 'https://github.com/QU-miteiken-shelltech/Shell_Arc
 <p><strong>未定研という105人が所属している自主制作アニメーション企画の制作現場を現役で支えているフレームワークです。</strong></p>
 
 <h3>アーキテクチャー</h3>
-${fig('shellarc_architecture.jpg', '', 'ShellArcアーキテクチャ')}
+<div class="keep view-toggle">
+  <div class="seg" role="group" aria-label="表示の切り替え">
+    <button type="button" class="active" aria-pressed="true" data-view="overview">Overview</button>
+    <button type="button" aria-pressed="false" data-view="detail">Detail</button>
+  </div>
+  <div data-pane="overview">${fig('shellarc_structure.jpg', '', 'ShellArc構成（Overview）')}</div>
+  <div data-pane="detail" hidden>${fig('shellarc_architecture.jpg', '', 'ShellArcアーキテクチャ（Detail）')}</div>
+</div>
 
 <h3>105人のアニメーション企画の基盤パイプラインとしてのShellArc</h3>
 <p>未定研では、去年までDropboxやメガファイル便のリンクの送り合いでデータを管理していましたが、部員数の大幅な増加により、手動管理の破綻が露呈し、データ構造がカオス化し、データフローも破綻しはじめました。</p>

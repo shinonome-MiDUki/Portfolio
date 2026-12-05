@@ -295,6 +295,14 @@
     if (modal.classList.contains('open')) closeModal();
   });
 
+  /* ---------- 図の表示切り替え（.view-toggle） ---------- */
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.view-toggle .seg button'); if (!b) return;
+    const box = b.closest('.view-toggle');
+    $$('.seg button', box).forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b); });
+    $$('[data-pane]', box).forEach(p => { p.hidden = p.dataset.pane !== b.dataset.view; });
+  });
+
   /* ---------- Copy buttons ---------- */
   document.addEventListener('click', async e => {
     const b = e.target.closest('.copy-btn'); if (!b) return;
