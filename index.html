@@ -10,6 +10,9 @@
   (() => {
     let t; try { t = localStorage.getItem('theme'); } catch (_) {}
     document.documentElement.dataset.theme = t || 'dark';
+    /* 同じセッションで2回目以降はスタートアニメーションを出さない（描画前に隠してチラつきを防ぐ） */
+    let seen; try { seen = sessionStorage.getItem('splashSeen'); } catch (_) {}
+    if (seen) document.documentElement.classList.add('splash-seen');
   })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,12 +55,22 @@
     <section class="hero" id="top" aria-label="作品スライドショー">
       <div id="slides"></div>
       <div class="hero-text">
-        <div class="wrap hero-fade" id="heroText">
-          <div class="hero-label mono" id="heroLabel"></div>
-          <h1 class="hero-title" id="heroTitle"></h1>
-          <p class="hero-sub" id="heroSub"></p>
-          <div class="hero-tools" id="heroTools"></div>
-          <a class="btn-ghost" id="heroBtn" href="#works">作品を見る <span aria-hidden="true">→</span></a>
+        <div class="wrap hero-fade hero-cols" id="heroText">
+          <div class="hero-col">
+            <div class="hero-label mono" id="heroLabel"></div>
+            <h1 class="hero-title" id="heroTitle"></h1>
+            <p class="hero-sub" id="heroSub"></p>
+            <div class="hero-tools" id="heroTools"></div>
+            <a class="btn-ghost" id="heroBtn" href="#works">作品を見る <span aria-hidden="true">→</span></a>
+          </div>
+          <!-- 2作品を並べるスライドの右側 -->
+          <div class="hero-col hero-col-r" id="heroColR" hidden>
+            <div class="hero-label mono" id="heroLabel2"></div>
+            <p class="hero-title" id="heroTitle2"></p>
+            <p class="hero-sub" id="heroSub2"></p>
+            <div class="hero-tools" id="heroTools2"></div>
+            <a class="btn-ghost" id="heroBtn2" href="#works">作品を見る <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </div>
       <button type="button" class="hero-nav prev" id="heroPrev" aria-label="前の作品"><span aria-hidden="true">‹</span></button>

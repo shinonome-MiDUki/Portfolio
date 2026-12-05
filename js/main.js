@@ -7,7 +7,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* 作品一覧と PREV / NEXT の並び順（ここにない作品は末尾） */
-  const ORDER = ['mizumaru', 'shellarc', 'oxoria', 'aka', 'asr', 'jekyll', 'nudec', 'soukyu',
+  const ORDER = ['mizumaru', 'shellarc', 'shellarcnext', 'oxoria', 'aka', 'asr', 'jekyll', 'nudec', 'soukyu',
     'yoake', 'fumikiri', 'psychederhythm', 'mayatools', 'programming', 'speed'];
   const rank = w => (ORDER.indexOf(w.id) + 1) || ORDER.length + 1;
   WORKS.sort((a, b) => rank(a) - rank(b));
@@ -30,8 +30,11 @@
 
   /* ---------- Splash ---------- */
   const splash = $('#splash');
-  const endSplash = () => { splash.classList.add('done'); document.body.classList.remove('locked'); };
-  if (reduce) endSplash();
+  const endSplash = () => {
+    splash.classList.add('done'); document.body.classList.remove('locked');
+    try { sessionStorage.setItem('splashSeen', '1'); } catch (_) {}
+  };
+  if (reduce || root.classList.contains('splash-seen')) endSplash();
   else {
     const dots = $('#splashDots');
     dots.innerHTML = Array.from({ length: 18 }, (_, i) => {
@@ -55,19 +58,33 @@
   ['top', 'about', 'skills', 'works'].forEach(id => secObs.observe(document.getElementById(id)));
 
   /* ---------- Hero slideshow ---------- */
-  const PICKS = ['mizumaru', 'shellarc', 'aka', 'soukyu', 'psychederhythm', 'fumikiri'].map(id => byId[id]);
+  /* [作品, 右半分に斜めに並べる作品（任意）] */
+  const PICKS = [['mizumaru'], ['shellarc', 'shellarcnext'], ['aka'], ['soukyu'], ['psychederhythm'], ['fumikiri']]
+    .map(([id, pair]) => ({ ...byId[id], pair: pair && byId[pair] }));
   const slides = $('#slides'), ind = $('#indicators');
-  slides.innerHTML = PICKS.map((w, i) => `<div class="slide${i ? '' : ' active'}"><img src="${A(w.hero)}" alt="" ${i ? 'loading="lazy"' : ''}></div>`).join('');
-  ind.innerHTML = PICKS.map((w, i) => `<button type="button" role="tab" aria-label="${esc(w.cardTitle || w.title)}"${i ? '' : ' class="active"'}></button>`).join('');
+  const name = w => w.cardTitle || w.title;
+  const slideImgs = (w, lazy) => w.pair
+    ? `<div class="split-inner"><img src="${A(w.hero)}" alt="" ${lazy}><img class="split-r" src="${A(w.pair.hero)}" alt="" ${lazy}>`
+      + '<svg class="split-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="58" y1="0" x2="42" y2="100"/></svg></div>'
+    : `<img src="${A(w.hero)}" alt="" ${lazy}>`;
+  slides.innerHTML = PICKS.map((w, i) => `<div class="slide${w.pair ? ' split' : ''}${i ? '' : ' active'}">${slideImgs(w, i ? 'loading="lazy"' : '')}</div>`).join('');
+  ind.innerHTML = PICKS.map((w, i) => `<button type="button" role="tab" aria-label="${esc(w.pair ? name(w) + ' ／ ' + name(w.pair) : name(w))}"${i ? '' : ' class="active"'}></button>`).join('');
   let cur = 0, timer;
-  const heroText = $('#heroText');
+  const heroText = $('#heroText'), heroColR = $('#heroColR');
+  /* 左（suffix ''）または右（suffix '2'）の文字とボタンを埋める */
+  const fill = (w, label, sfx) => {
+    $('#heroLabel' + sfx).textContent = label;
+    $('#heroTitle' + sfx).textContent = name(w);
+    $('#heroSub' + sfx).textContent = '— ' + w.tagline;
+    $('#heroTools' + sfx).innerHTML = icons(w.tools);
+    $('#heroBtn' + sfx).href = '#work-' + w.id;
+  };
   const paint = i => {
-    const w = PICKS[i];
-    $('#heroLabel').textContent = `PICK UP ${String(i + 1).padStart(2, '0')} / ${String(PICKS.length).padStart(2, '0')}`;
-    $('#heroTitle').textContent = w.cardTitle || w.title;
-    $('#heroSub').textContent = '— ' + w.tagline;
-    $('#heroTools').innerHTML = icons(w.tools);
-    $('#heroBtn').href = '#work-' + w.id;
+    const w = PICKS[i], p = w.pair, n = String(i + 1).padStart(2, '0'), total = String(PICKS.length).padStart(2, '0');
+    fill(w, `PICK UP ${n}${p ? 'A' : ''} / ${total}`, '');
+    heroText.classList.toggle('split', !!p);
+    heroColR.hidden = !p;
+    if (p) fill(p, `PICK UP ${n}B / ${total}`, '2');
   };
   const go = i => {
     if (i === cur) return;
@@ -241,8 +258,6 @@
 
   const route = () => {
     const h = location.hash.slice(1);
-    // 詳細ページの履歴ではブラウザ自身の位置復元を止める（「進む」で保存前に位置が変わるのを防ぐ）
-    history.scrollRestoration = isWork(location.hash) ? 'manual' : 'auto';
     if (h.startsWith('work-') && byId[h.slice(5)]) {
       renderDetail(byId[h.slice(5)]);
       document.body.classList.add('detail-mode');
@@ -311,6 +326,15 @@
     catch (_) { b.textContent = '選択してコピー'; }
     setTimeout(() => { b.textContent = 'Copy'; }, 1600);
   });
+
+  /* 位置はこのスクリプトで管理する（ブラウザ自身の位置復元は使わない）。
+     読み込み時は、#works などのセクション指定や前回の位置を引き継がず、常に一番上から表示する。
+     作品の詳細ページ（#work-xxx）への直接リンクはそのまま開く */
+  history.scrollRestoration = 'manual';
+  if (!isWork(location.hash)) {
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    scrollTo(0, 0);
+  }
 
   route();
 }
