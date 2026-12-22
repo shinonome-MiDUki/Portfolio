@@ -431,6 +431,14 @@ ${row(`<h4 style="margin-top:0">2. コマンド生成</h4><p>複雑なSAPYCコ�
 `});
 
 /* ---------- ShellArc NEXT（Markdown） ---------- */
+const NEXT_SHOTS = [
+  ['03', 'タスクマネージャ', '手元のタスクの状態を管理し、提出などを一元管理'],
+  ['04', 'ShellArc 拡張モジュールの制作特化のチャットアプリ', 'オープンソースのMatrix をバックエンドに'],
+  ['05', 'テーブルジェネレータ', 'GUIからその場に必要なテーブルビューを作成し、テンプレ化する'],
+  ['06', 'パッケージツールマネージャ', '各種内製ツールをワンクリックで起動できるハブ'],
+  ['07', 'DCCランチャー', 'ワンクリックで正しいバッチでプロジェクトに必要な環境でDCCツールを起動できる'],
+  ['08', '設定ファイル作成UI', 'GUIから初期設定などを簡単に作成できるツール']
+];
 WORKS.push({
   id: 'shellarcnext', title: 'ShellArc NEXT', tagline: '独自のデータ基盤と進行管理モデルで支える次世代制作パイプラインシステム',
   tags: ['パイプライン', 'ツール開発'], cover: 'shellarc-next-01.jpg', hero: 'shellarc-next-01.jpg', tools: ['python', 'qt'],
@@ -440,6 +448,8 @@ ${links([['リポジトリ', 'https://github.com/QU-miteiken-shelltech/Shell_Arc
 <p class="lead">2026年の制作で ShellArc を1年間運用し、得られたフィードバックと現場で観察された需要から生まれた、未定研で現在開発中の<strong>次世代統合制作管理システム</strong>です。</p>
 <p>独自開発の、制作管理に特化したデータベースエンジン <strong>Multimedia System Kernel（MSK）</strong>とスケジュール追跡エンジン <strong>Railgun Scheduler</strong> をバックエンドとする統合型制作管理ソフトウェアです。</p>
 <p><strong>現在地</strong>：MSKエンジンコア、Railgun Schedulerコア、クライアントUIの枠組みが完成しており、今後は統合、デバッグと機能拡張を進めていく予定です。</p>
+
+<div class="grid c3 shots">${NEXT_SHOTS.map(([n, t, d]) => fig(`shellarc-next-${n}.jpg`, `<b>${t}</b><span>${d}</span>`, t)).join('')}</div>
 
 <h3>アーキテクチャ</h3>
 ${fig('shellarc-next-01.jpg', '', 'ShellArc NEXT のアーキテクチャ図')}
