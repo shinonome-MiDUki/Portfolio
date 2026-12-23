@@ -7,7 +7,7 @@ WORKS.push({
   id: 'mizumaru', title: '水辺のマール', tagline: '大規模チーム制作に耐えるアプローチを考えて',
   tags: ['CG映像', 'パイプライン'], cover: 'mizumaru-06.webp', hero: 'mizumaru-06.webp',
   tools: ['houdini', 'blender', 'maya', 'designer', 'nuke'],
-  meta: [['制作期間', '5ヶ月'], ['役職', 'パイプラインTD\nFX TA\nCG監督']],
+  meta: [['制作期間', '5ヶ月'], ['役職', 'パイプラインTD\nFX TA\nCG監督'], ['AI利用', 'VEXコーディング支援\nソルバー開発支援\nレンダリング結果補正']],
   body: `
 ${grid(['mizumaru-05.gif', 'mizumaru-03.jpg', 'mizumaru-04.gif', 'mizumaru-02.jpg', 'mizumaru-01.gif', 'mizumaru-06.webp'], 3, true)}
 <p class="lead">芸工祭企画「未定研」で制作した作品で、CG監督、TDとしてパイプライン構築、プロシージャル生成とシェーダー構築を担当しました。</p>
