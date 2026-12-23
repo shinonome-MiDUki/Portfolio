@@ -194,7 +194,7 @@ WORKS.push({
   id: 'gn2maya', title: 'GN2Maya', tagline: 'MayaからBlender Geometry Nodeを操る',
   tags: ['ツール開発'], cover: 'gn2maya-01.jpg', hero: 'gn2maya-01.jpg',
   tools: ['maya', 'blender', 'python', 'qt'],
-  meta: [['制作時間', '19時間'], ['ツール・技術', 'PySide6\nBlender\nMaya（OpenMaya2.0, cmds）\nnumpy'], ['AI利用', 'numpyプログラミング支援\n一部三次元座標処理']],
+  meta: [['制作時間', '19時間'], ['ツール・技術', 'PySide6\nBlender\nMaya（OpenMaya2.0, cmds）\nnumpy'], ['AI利用', 'numpyプログラミング支援\n一部三次元座標処理\nBlender側のUIプログラミング補助']],
   body: `
 ${links([['リポジトリ', 'https://github.com/shinonome-MiDUki/GN2Maya', 'GN2Maya']])}
 
@@ -203,6 +203,9 @@ ${links([['リポジトリ', 'https://github.com/shinonome-MiDUki/GN2Maya', 'GN2
 <p>そこで、Houdini EngineのBlender版のような、<strong>Blenderで制作したGeometry NodesアセットをMayaから直接扱えるツール</strong>を開発しました。</p>
 
 <h3>操作感</h3>
+<h4>Blender側</h4>
+${grid([['gn2maya-05.jpg', '<b>ステップ1</b>：通常通りにGeometry Nodesを配置'], ['gn2maya-06.jpg', '<b>ステップ2</b>：Mayaに開示したいパラメータを右クリックして、コンテキストメニューから登録画面を開く']])}
+<h4>Maya側</h4>
 ${grid([['gn2maya-03.jpg', '<b>ステップ1</b>：Blenderファイルをドラッグ＆ドロップ、またはファイルからブラウズ'], ['gn2maya-04.jpg', '<b>ステップ2</b>：使いたいアセットを選択して、パラメータを調整']])}
 ${fig('gn2maya-02.gif', 'Maya上のスライダでBlenderのGeometry Nodesのパラメータを調整する様子')}
 
