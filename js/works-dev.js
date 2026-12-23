@@ -189,6 +189,41 @@ ${fold('関連コードスニペット（add_to_variable関数より抜粋）', 
 ${fold('関連コードスニペット（set_iteration関数より）', code('set_iteration', ASR_CODE.iter))}
 `});
 
+/* ---------- GN2Maya ---------- */
+WORKS.push({
+  id: 'gn2maya', title: 'GN2Maya', tagline: 'MayaからBlender Geometry Nodeを操る',
+  tags: ['ツール開発'], cover: 'gn2maya-01.jpg', hero: 'gn2maya-01.jpg',
+  tools: ['maya', 'blender', 'python', 'qt'],
+  meta: [['制作時間', '19時間'], ['ツール・技術', 'PySide6\nBlender\nMaya（OpenMaya2.0, cmds）\nnumpy'], ['AI利用', 'numpyプログラミング支援\n一部三次元座標処理']],
+  body: `
+${links([['リポジトリ', 'https://github.com/shinonome-MiDUki/GN2Maya', 'GN2Maya']])}
+
+<h3>背景</h3>
+<p>BlenderのGeometry Nodesを用いたプロシージャルモデリングを活用したいものの、制作自体はMayaで行うため、書き出しに手間がかかり、プロシージャル生成の<strong>「リアルタイム性」という大きなメリット</strong>も失われていました。</p>
+<p>そこで、Houdini EngineのBlender版のような、<strong>Blenderで制作したGeometry NodesアセットをMayaから直接扱えるツール</strong>を開発しました。</p>
+
+<h3>操作感</h3>
+${grid([['gn2maya-03.jpg', '<b>ステップ1</b>：Blenderファイルをドラッグ＆ドロップ、またはファイルからブラウズ'], ['gn2maya-04.jpg', '<b>ステップ2</b>：使いたいアセットを選択して、パラメータを調整']])}
+${fig('gn2maya-02.gif', 'Maya上のスライダでBlenderのGeometry Nodesのパラメータを調整する様子')}
+
+<h3>仕組み</h3>
+<h4>メモリ上でのメッシュの受け渡し</h4>
+<p>ファイル経由でデータを渡し合う場合、IOがボトルネックとなり、リアルタイムでパラメータを調整し、メッシュを確認することはできません。</p>
+<p>そのため、メッシュの本質は<strong>「三次元の点座標とインデックスの集合」</strong>であることを利用し、Blenderのbpy APIのスタンドアロンライブラリをMayaのPythonから呼び出すことで、<strong>三次元データのままメモリ上でデータを渡し合う</strong>ようにしました。</p>
+<h4>パラメータの連携</h4>
+<p>Blenderで登録されたパラメータはJSON形式で記録され、Maya側に開示されます。Maya側からは、スライダ操作でそのままBlenderのGeometry Nodesを調整できます。</p>
+
+<h3>制約</h3>
+<h4>Input Nodeへの対応</h4>
+<p>Blender Geometry Nodesでは、慣習上<strong>Input Nodeによく調整されるパラメータを集約させる</strong>ことも多いので、これに合わせてツールを改善していきたいと考えています。</p>
+<h4>バージョンと依存性の要件</h4>
+<p>Blenderのbpyも、Mayaのcmds/OpenMaya2.0も巨大なC++バインディングライブラリなので、それらを<strong>同じPythonプロセスで実行するためには、バージョン要件や依存性の要件が厳しく</strong>なります。</p>
+<p>両方最新バージョンならVFX Platformなどの標準規格に合わせていることも多いため、現在は想定通りに動作していますが、<strong>長時間作業での安定性とバージョンアップへの耐性は要検証</strong>です。</p>
+<h4>メッシュの再構築</h4>
+<p>現在は毎回メッシュを再構築しています。テストでは<strong>9万ポリゴン</strong>まで扱っており、重大なパフォーマンス問題はありませんでした。</p>
+<p>今後は、トポロジーが変わっていない場合、メッシュを再構築せず<strong>既存メッシュの頂点移動で対応する</strong>ことで、さらなるパフォーマンス改善を図りたいと考えています。</p>
+`});
+
 /* ---------- Mayaミニツール（PDF） ---------- */
 const HOTKEY_CODE = {
 create: String.raw`
@@ -291,7 +326,7 @@ ${fold('ソースコード', code('createuv', HOTKEY_CODE.uv))}
 WORKS.push({
   id: 'oxoria', title: 'Oxoria', tagline: 'クリエーターのためのリファレンスコレクションツール',
   tags: ['ツール開発'], cover: 'oxoria_ui.jpg', hero: 'oxoria_ui.jpg', tools: [],
-  meta: [['担当箇所', '基本全部（8月25日から外部プルリクエストを受け付けはじめ、後ほどOSSプロジェクトとして発表予定）']],
+  meta: [['担当箇所', '基本全部（8月25日から外部プルリクエストを受け付けはじめ、後ほどOSSプロジェクトとして発表予定）'], ['AI利用', '一部UIテンプレート作成\nスタイルシート作成\nドキュメント作成支援']],
   body: `
 ${links([['リポジトリ', 'https://github.com/shinonome-MiDUki/oxoria', 'Oxoria'], ['ドキュメント', 'https://github.com/shinonome-MiDUki/oxoria/blob/main/README.md', 'Oxoria Docs']])}
 <p class="lead">PureRef など、既存のリファレンスソフトへの不満足により開発したソフトウェアです。</p>
