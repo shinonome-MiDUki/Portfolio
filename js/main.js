@@ -57,6 +57,32 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   ['top', 'about', 'skills', 'works'].forEach(id => secObs.observe(document.getElementById(id)));
 
+  /* 下向き矢印：途中の ABOUT / SKILLS が目に入るよう、ゆっくりスクロールする */
+  const DOWN_MS = 650;
+  $('.hero-down a').addEventListener('click', e => {
+    if (reduce || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const works = $('#works'), from = scrollY;
+    const stops = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    let start, raf;
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      stops.forEach(t => removeEventListener(t, stop));
+    };
+    const step = now => {
+      start ??= now;
+      const p = Math.min((now - start) / DOWN_MS, 1);
+      const k = p < .5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p);
+      /* 遅延読み込みで高さが変わるので、行き先は毎回測り直す */
+      const to = works.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+      scrollTo({ top: from + (to - from) * k, behavior: 'instant' });
+      if (p < 1) raf = requestAnimationFrame(step);
+      else { stop(); history.pushState(null, '', '#works'); }
+    };
+    stops.forEach(t => addEventListener(t, stop, { passive: true }));
+    raf = requestAnimationFrame(step);
+  });
+
   /* ---------- Hero slideshow ---------- */
   /* [作品, 右半分に斜めに並べる作品（任意）] */
   const PICKS = [['mizumaru'], ['shellarc', 'shellarcnext'], ['aka'], ['soukyu'], ['psychederhythm'], ['fumikiri']]
